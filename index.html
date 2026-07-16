@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INFINITY FITNESS — Premium Fitness Experience</title>
+<meta name="description" content="Transform your body at INFINITY FITNESS. World-class trainers, premium equipment, 24/7 access. Book your free trial today.">
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap');
+:root {
+  --bg: #050505; --bg2: #101010; --card: #151515;
+  --border: rgba(255,255,255,0.08); --accent: #B7FF2A;
+  --gold: #D4AF37; --white: #fff; --gray: #A0A0A0;
+  --gray2: #666; --gray3: #333;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-heading: 'Oswald', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html.lenis, html.lenis body { height: auto; width: 100%; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { font-family: var(--font-body); background: var(--bg); color: var(--white); overflow-x: hidden; }
+
+.nav { position: fixed; top:0; left:0; width:100%; z-index:1000; padding: 24px 60px; display: flex; align-items: center; justify-content: space-between; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.6s, backdrop-filter 0.6s; background: transparent; }
+.nav.scrolled { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); background: rgba(5,5,5,0.7); padding: 16px 60px; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.nav.scroll-up { transform: translateY(0); }
+.nav.scroll-down { transform: translateY(-100%); }
+.nav-logo { font-family: var(--font-display); font-size: 28px; letter-spacing: 4px; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 10px; opacity: 0; }
+.nav-logo span { color: var(--white); }
+.nav-links { display: flex; gap: 24px; align-items: center; opacity: 0; }
+.nav-links a { color: var(--gray); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; transition: color 0.4s ease, transform 0.3s ease; position: relative; padding: 10px; display: inline-block; }
+.nav-links a:hover { color: var(--white); }
+.nav-links a::after { content:''; position: absolute; bottom:-4px; left:0; width:0; height:1px; background: var(--accent); transition: width 0.3s ease; }
+.nav-links a:hover::after { width:100%; }
+.nav-cta { background: var(--accent); color: var(--bg); padding: 10px 24px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: all 0.3s ease; border: none; cursor: pointer; }
+.nav-cta:hover { background: var(--white); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(183,255,42,0.3); }
+.nav-mobile-btn { display: none; background: none; border: none; color: var(--white); font-size: 24px; cursor: pointer; opacity: 0; }
+
+/* Splash Screen */
+.splash-screen { position: fixed; inset: 0; background: var(--bg); z-index: 9999; display: flex; align-items: center; justify-content: center; transition: opacity 1s cubic-bezier(0.16,1,0.3,1), visibility 1s; }
+.splash-logo { font-family: var(--font-display); font-size: clamp(32px, 5vw, 64px); letter-spacing: 8px; color: var(--accent); display: flex; align-items: center; gap: 10px; opacity: 0; }
+.splash-logo span { color: var(--white); }
+.splash-progress { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); width: 200px; height: 2px; background: rgba(255,255,255,0.1); overflow: hidden; border-radius: 2px; }
+.splash-progress-bar { width: 0%; height: 100%; background: var(--accent); transition: width 0.1s linear; }
+
+.hero { min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.hero-bg { display: none; }
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; opacity: 0; }
+.hero-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(5,5,5,0.4) 0%, rgba(5,5,5,0.9) 100%); pointer-events: none; z-index: 1; }
+.hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; padding: 0 24px; margin-top: 25vh; }
+.hero-badge { display: inline-block; padding: 6px 18px; border: 1px solid var(--border); border-radius: 50px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gray); margin-bottom: 32px; opacity: 0; }
+.hero-title { font-family: var(--font-display); font-size: clamp(34px, 6.5vw, 72px); line-height: 0.9; letter-spacing: 2px; margin-bottom: 24px; text-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.hero-title .line { display: block; opacity: 0; }
+.hero-title .line:nth-child(2) { color: var(--accent); }
+.hero-subtitle { font-size: 18px; color: var(--gray); max-width: 500px; margin: 0 auto 40px; line-height: 1.7; font-weight: 300; opacity: 0; }
+.hero-buttons { display: flex; gap: 16px; justify-content: center; margin-bottom: 60px; opacity: 0; }
+.btn-primary { background: var(--accent); color: var(--bg); padding: 16px 36px; border-radius: 8px; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: all 0.4s cubic-bezier(0.16,1,0.3,1); position: relative; overflow: hidden; }
+.btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 30px rgba(183,255,42,0.35); }
+.btn-secondary { background: transparent; color: var(--white); padding: 16px 36px; border-radius: 8px; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border: 1px solid var(--border); cursor: pointer; transition: all 0.4s ease; }
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); background: rgba(183,255,42,0.05); }
+.hero-stats { display: flex; justify-content: center; gap: 60px; opacity: 0; }
+.stat-item { text-align: center; }
+.stat-num { font-family: var(--font-display); font-size: 48px; color: var(--accent); line-height: 1; }
+.stat-label { font-size: 11px; color: var(--gray); letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; }
+
+.scroll-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); text-align: center; opacity: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.scroll-arrow { font-size: 20px; color: var(--white); animation: bounce 2s infinite; }
+.scroll-text { font-size: 9px; letter-spacing: 4px; color: var(--gray); text-transform: uppercase; }
+@keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+.stat-num { font-family: var(--font-display); font-size: 48px; color: var(--accent); line-height: 1; }
+.stat-label { font-size: 11px; color: var(--gray); letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; }
+
+.section { padding: 180px 4vw; position: relative; max-width: 1600px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 100px; }
+.section-label { font-size: 10px; letter-spacing: 6px; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; font-weight: 600; display: inline-block; position: relative; }
+.section-label::before, .section-label::after { content:''; position:absolute; top:50%; width:20px; height:1px; background:var(--accent); }
+.section-label::before { left:-30px; } .section-label::after { right:-30px; }
+.section-title { font-family: var(--font-display); font-size: clamp(48px, 6vw, 72px); letter-spacing: 2px; margin-bottom: 24px; line-height: 1; }
+.section-desc { color: var(--gray); font-size: 18px; max-width: 600px; margin: 0 auto; line-height: 1.8; font-weight: 300; }
+
+.brands-section { padding: 40px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; white-space: nowrap; }
+.brands-track { display: flex; align-items: center; gap: 80px; width: max-content; padding-right: 80px; animation: marquee 30s linear infinite; }
+.brand-item { display: flex; align-items: center; gap: 12px; color: var(--gray2); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; opacity: 0.6; transition: all 0.3s; }
+.brand-item:hover { opacity: 1; color: var(--white); }
+.brand-item svg { color: var(--accent); }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+.story-container { display: flex; gap: 60px; max-width: 1400px; margin: 0 auto; align-items: center; }
+.story-media { flex: 0 0 55%; position: relative; border-radius: 24px; overflow: hidden; padding: 1px; background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.05) 100%); box-shadow: 0 40px 100px rgba(0,0,0,0.8); }
+.story-media-inner { width: 100%; height: 100%; border-radius: 23px; overflow: hidden; position: relative; aspect-ratio: 4/5; }
+.story-video { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.85); transition: transform 2s cubic-bezier(0.16,1,0.3,1); }
+.story-media:hover .story-video { transform: scale(1.05); }
+.story-media-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,5,5,0.8) 0%, rgba(5,5,5,0) 50%); pointer-events: none; }
+
+.story-content { flex: 0 0 45%; padding-right: 20px; }
+.story-desc { color: var(--gray); font-size: 16px; line-height: 1.6; margin-bottom: 40px; max-width: 480px; }
+
+.story-stats { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+.story-stat { flex: 1 1 120px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 20px 16px; border-radius: 16px; text-align: center; }
+.story-stat .stat-num { font-family: var(--font-display); font-size: 32px; color: var(--accent); margin-bottom: 4px; }
+.story-stat .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--gray); }
+
+.story-mission { position: relative; background: rgba(255,255,255,0.03); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.08); padding: 32px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.4), inset 0 0 20px rgba(183,255,42,0.05); margin-bottom: 40px; }
+.quote-mark { font-family: var(--font-display); font-size: 64px; color: var(--accent); position: absolute; top: 10px; left: 20px; opacity: 0.3; line-height: 1; }
+.story-mission p { font-family: var(--font-heading); font-size: 18px; line-height: 1.6; color: var(--white); position: relative; z-index: 2; margin-top: 10px; }
+
+.story-timeline { display: flex; justify-content: space-between; position: relative; margin-bottom: 48px; }
+.story-timeline::before { content: ''; position: absolute; top: 32px; left: 0; width: 100%; height: 1px; background: rgba(255,255,255,0.1); z-index: 1; }
+.timeline-item { text-align: center; position: relative; z-index: 2; flex: 1; }
+.timeline-year { font-family: var(--font-display); font-size: 18px; color: var(--white); margin-bottom: 8px; }
+.timeline-dot { width: 12px; height: 12px; background: var(--bg); border: 2px solid var(--accent); border-radius: 50%; margin: 0 auto 12px; box-shadow: 0 0 10px rgba(183,255,42,0.4); }
+.timeline-text { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--gray); }
+
+.story-cta { display: inline-flex; align-items: center; gap: 12px; overflow: hidden; }
+.story-cta svg { transition: transform 0.3s; }
+.story-cta:hover svg { transform: translateX(5px); }
+
+/* Story Mobile */
+@media (max-width: 768px) {
+  .story-container { flex-direction: column; gap: 0; }
+  .story-content { display: contents; }
+  .story-media { order: 4; flex: 0 0 auto; width: 100vw; margin-left: -20px; border-radius: 0; aspect-ratio: 1/1; box-shadow: none; border: none; padding: 0; margin-bottom: 40px; }
+  .story-media-inner { border-radius: 0; }
+  
+  .story-content .section-label { order: 1; margin-bottom: 16px; }
+  .story-content .section-title { order: 2; font-size: 32px; margin-bottom: 24px; }
+  .story-desc { order: 3; margin-bottom: 40px; }
+  
+  .story-stats { order: 5; display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px 40px; padding: 0 20px; scrollbar-width: none; gap: 12px; }
+  .story-stats::-webkit-scrollbar { display: none; }
+  .story-stat { flex: 0 0 140px; scroll-snap-align: center; }
+  
+  .story-mission { order: 6; padding: 24px; margin-bottom: 40px; }
+  
+  .story-timeline { order: 7; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px 40px; padding: 0 20px; gap: 24px; scrollbar-width: none; justify-content: flex-start; }
+  .story-timeline::-webkit-scrollbar { display: none; }
+  .story-timeline::before { width: 200%; }
+  .timeline-item { flex: 0 0 100px; scroll-snap-align: center; }
+  
+  .story-cta { order: 8; align-self: flex-start; }
+}
+/* Fitness Wheel CSS */
+.wheel-section { position: relative; width: 100%; height: 750px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: 40px; }
+.wheel-container { position: absolute; width: 600px; height: 600px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; cursor: grab; z-index: 2; transform-origin: center center; }
+.wheel-container:active { cursor: grabbing; }
+.wheel-center { position: absolute; width: 350px; height: 350px; border-radius: 50%; z-index: 1; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.wheel-center-img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; opacity: 0.4; transition: opacity 0.5s, filter 0.5s; filter: blur(2px); mask-image: radial-gradient(white, black); -webkit-mask-image: -webkit-radial-gradient(circle, white 40%, transparent 100%); }
+.wheel-center-content { position: relative; z-index: 2; padding: 20px; }
+.wheel-center-content h3 { font-family: var(--font-display); font-size: 40px; margin-bottom: 8px; color: var(--accent); letter-spacing: 1px; }
+.wheel-center-content p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+.wheel-center-content .stat-num { font-family: var(--font-display); font-size: 56px; color: var(--white); margin-top: 16px; }
+.wheel-node { position: absolute; width: 80px; height: 80px; background: rgba(255,255,255,0.02); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; left: 50%; top: 50%; margin-left: -40px; margin-top: -40px; transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), background 0.4s, color 0.4s, box-shadow 0.4s; color: var(--gray); pointer-events: auto; }
+.wheel-node svg { width: 24px; height: 24px; transition: all 0.3s; margin-bottom: 4px; }
+.wheel-node span { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; opacity: 0; position: absolute; bottom: -24px; white-space: nowrap; transition: opacity 0.3s; }
+.wheel-node.active { background: rgba(183,255,42,0.1); border-color: var(--accent); color: var(--accent); box-shadow: 0 0 30px rgba(183,255,42,0.15); z-index: 10; }
+.wheel-node.active span { opacity: 1; color: var(--white); }
+.wheel-mobile-wrapper { display: none; }
+.wheel-mobile-wrapper::-webkit-scrollbar { display: none; }
+.wheel-mobile-card { flex: 0 0 85vw; scroll-snap-align: center; border-radius: 20px; overflow: hidden; position: relative; aspect-ratio: 3/4; }
+.wheel-mobile-card img { width: 100%; height: 100%; object-fit: cover; }
+.wheel-mobile-content { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.2) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; }
+.wheel-mobile-content svg { width: 32px; height: 32px; color: var(--accent); margin-bottom: 16px; }
+.wheel-mobile-content h3 { font-family: var(--font-display); font-size: 36px; margin-bottom: 8px; letter-spacing: 1px; }
+.wheel-mobile-content p { color: var(--gray); font-size: 14px; line-height: 1.5; }
+
+.programs-grid { display: flex; gap: 24px; height: 500px; width: 100%; }
+.program-card { flex: 1; position: relative; border-radius: 20px; overflow: hidden; cursor: pointer; border: 1px solid rgba(255,255,255,0.05); transition: flex 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s, box-shadow 0.6s; }
+.program-card:hover { flex: 3; box-shadow: 0 30px 60px rgba(0,0,0,0.6); z-index: 2; transform: scale(1.02); }
+.program-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 1s cubic-bezier(0.16,1,0.3,1); transform: scale(1.05); }
+.program-card:hover .program-bg { transform: scale(1.1); }
+.program-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.2) 50%, transparent 100%); z-index: 1; transition: opacity 0.5s; opacity: 0.8; }
+.program-card:hover .program-overlay { opacity: 0.95; }
+.program-content { position: absolute; bottom: 0; left: 0; width: 100%; padding: 48px; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; transform: translateY(60px); transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+.program-card:hover .program-content { transform: translateY(0); }
+.program-tag { display: inline-block; padding: 6px 16px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: var(--white); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border-radius: 30px; margin-bottom: 20px; width: fit-content; border: 1px solid rgba(255,255,255,0.1); }
+.program-card h4 { font-family: var(--font-display); font-size: 42px; letter-spacing: 2px; margin-bottom: 12px; white-space: nowrap; transition: color 0.3s; }
+.program-card:hover h4 { color: var(--accent); }
+.program-card p { color: var(--gray); font-size: 15px; max-width: 400px; line-height: 1.6; margin-bottom: 32px; opacity: 0; transition: opacity 0.6s 0.2s; }
+.program-card:hover p { opacity: 1; }
+.program-cta { display: inline-flex; align-items: center; gap: 12px; color: var(--white); font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: 0; transform: translateY(10px); transition: all 0.4s; }
+.program-card:hover .program-cta { opacity: 1; transform: translateY(0); }
+.program-cta svg { transition: transform 0.3s; color: var(--accent); }
+.program-card:hover .program-cta svg { transform: translateX(5px); }
+
+/* Facilities Coverflow CSS */
+.coverflow-section { position: relative; width: 100%; height: 600px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: 40px; perspective: 1200px; }
+.coverflow-container { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; }
+.coverflow-card { position: absolute; width: 65%; max-width: 800px; height: 500px; border-radius: 24px; overflow: hidden; transition: all 0.6s cubic-bezier(0.16,1,0.3,1); box-shadow: 0 30px 60px rgba(0,0,0,0.5); cursor: pointer; user-select: none; will-change: transform, opacity; }
+.coverflow-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 40%, transparent 100%); z-index: 1; pointer-events: none; transition: opacity 0.6s; }
+.coverflow-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(0.16,1,0.3,1); }
+.coverflow-card.active img { transform: scale(1.05); }
+.coverflow-content { position: absolute; bottom: 0; left: 0; width: 100%; padding: 40px; z-index: 2; display: flex; flex-direction: column; opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+.coverflow-card.active .coverflow-content { opacity: 1; transition-delay: 0.3s; }
+.coverflow-content h3 { font-family: var(--font-display); font-size: 42px; margin-bottom: 12px; letter-spacing: 1px; }
+.coverflow-content p { color: var(--gray); font-size: 15px; max-width: 600px; line-height: 1.6; margin-bottom: 24px; }
+.coverflow-features { display: flex; gap: 16px; flex-wrap: wrap; }
+.coverflow-features span { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--white); background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 40px; backdrop-filter: blur(10px); }
+.coverflow-features span svg { color: var(--accent); }
+.coverflow-card:not(.active)::before { background: rgba(0,0,0,0.6); }
+
+/* Mobile Facilities Carousel */
+.facilities-mobile-wrapper { display: none; }
+/* Instagram Wall CSS */
+.social-header-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 60px; text-align: center; }
+.ig-handle { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 24px; color: var(--white); margin-bottom: 16px; text-decoration: none; }
+.ig-handle svg { color: var(--white); }
+.ig-verified { color: #3897f0; width: 18px; height: 18px; }
+.ig-follow-btn { padding: 8px 24px; background: #0095f6; color: #fff; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; transition: background 0.3s; margin-bottom: 32px; display: inline-block; }
+.ig-follow-btn:hover { background: #1877F2; }
+
+.ig-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; grid-auto-rows: minmax(100px, auto); }
+.ig-card { position: relative; border-radius: 20px; overflow: hidden; cursor: pointer; transition: all 0.5s cubic-bezier(0.16,1,0.3,1); }
+.ig-card.featured { grid-column: span 2; grid-row: span 2; }
+.ig-card-img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform 0.6s ease; }
+.ig-card:hover .ig-card-img { transform: scale(1.05); }
+.ig-card-spacer { padding-top: 100%; }
+.ig-card.featured .ig-card-spacer { padding-top: 100%; }
+.ig-card.tall .ig-card-spacer { padding-top: 150%; }
+
+.ig-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 50%, transparent 100%); opacity: 0; transition: all 0.4s; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; z-index: 2; pointer-events: none; }
+.ig-card:hover .ig-overlay { opacity: 1; background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.2) 100%); }
+.ig-card:hover { box-shadow: 0 0 30px rgba(183,255,42,0.2); border: 1px solid rgba(183,255,42,0.3); }
+.ig-reel-badge { position: absolute; top: 16px; right: 16px; width: 24px; height: 24px; color: var(--white); z-index: 2; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+.ig-play-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.8); width: 64px; height: 64px; color: var(--white); opacity: 0; transition: all 0.4s cubic-bezier(0.16,1,0.3,1); z-index: 2; pointer-events: none; }
+.ig-card:hover .ig-play-icon { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.ig-card.is-playing:hover .ig-play-icon { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+.ig-video { background: var(--card); }
+.ig-caption { color: var(--white); font-size: 13px; line-height: 1.5; transform: translateY(10px); opacity: 0; transition: all 0.4s; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ig-card:hover .ig-caption { transform: translateY(0); opacity: 1; }
+.ig-stats { display: flex; gap: 16px; margin-bottom: 8px; transform: translateY(10px); opacity: 0; transition: all 0.4s 0.1s; }
+.ig-card:hover .ig-stats { transform: translateY(0); opacity: 1; }
+.ig-stat { display: flex; align-items: center; gap: 6px; color: var(--white); font-size: 13px; font-weight: 600; }
+.ig-bottom-cta { text-align: center; margin-top: 60px; }
+
+.transform-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.transform-slider { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4/5; border: 1px solid rgba(255,255,255,0.1); cursor: ew-resize; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+.transform-before, .transform-after { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.transform-before { background: linear-gradient(135deg, #2a1a0a 0%, #1a0a00 100%); clip-path: inset(0 50% 0 0); }
+.transform-after { background: linear-gradient(135deg, #0a1a0a 0%, #001a0a 100%); }
+.transform-label { font-family: var(--font-display); font-size: 48px; color: rgba(255,255,255,0.08); letter-spacing: 8px; }
+.transform-handle { position: absolute; top:0; bottom:0; left:50%; width: 4px; background: var(--accent); transform: translateX(-50%); cursor: ew-resize; z-index: 10; }
+.transform-handle::after { content:''; position: absolute; top:50%; left:50%; transform: translate(-50%,-50%); width: 48px; height: 48px; background: var(--accent) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23050505" stroke-width="2"><polyline points="7 8 3 12 7 16"/><polyline points="17 8 21 12 17 16"/></svg>') no-repeat center; border-radius: 50%; box-shadow: 0 4px 20px rgba(183,255,42,0.4); }
+.transform-info h3 { font-family: var(--font-display); font-size: 56px; margin-bottom: 24px; letter-spacing: 2px; }
+.transform-stats { display: flex; gap: 40px; margin: 32px 0; padding: 24px; background: rgba(255,255,255,0.03); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); backdrop-filter: blur(10px); }
+.t-stat h4 { font-family: var(--font-display); font-size: 36px; color: var(--accent); }
+.t-stat p { color: var(--gray); font-size: 13px; text-transform: uppercase; letter-spacing: 2px; }
+.trainers-grid { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+.trainer-card { display: flex; flex-direction: column; align-items: center; gap: 16px; cursor: pointer; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); }
+.trainer-card:hover { transform: translateY(-8px) scale(1.05); }
+.trainer-img-wrapper { width: 140px; height: 140px; border-radius: 50%; padding: 4px; background: linear-gradient(45deg, var(--accent), #ff007f); position: relative; }
+.trainer-img { width: 100%; height: 100%; border-radius: 50%; background: var(--card); border: 4px solid var(--bg); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.1); font-family: var(--font-display); font-size: 32px; }
+.trainer-info { text-align: center; }
+.trainer-info h4 { font-family: var(--font-display); font-size: 20px; margin-bottom: 4px; letter-spacing: 1px; color: var(--white); }
+.trainer-info .role { color: var(--gray); font-size: 11px; text-transform: uppercase; letter-spacing: 2px; }
+.trainer-data { display: none; } /* Hidden data for modal */
+
+.trainer-modal { position: fixed; inset: 0; z-index: 10000; background: rgba(5,5,5,0.9); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s; padding: 20px; }
+.trainer-modal.active { opacity: 1; pointer-events: all; }
+.trainer-modal-content { display: flex; width: 100%; max-width: 900px; background: var(--bg); border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); transform: scale(0.95); transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); }
+.trainer-modal.active .trainer-modal-content { transform: scale(1); box-shadow: 0 40px 100px rgba(0,0,0,0.8); }
+.trainer-modal-img { flex: 1; background-size: cover; background-position: center; min-height: 400px; }
+.trainer-modal-info { flex: 1; padding: 60px; position: relative; display: flex; flex-direction: column; justify-content: center; }
+.trainer-modal-close { position: absolute; top: 24px; right: 24px; background: rgba(255,255,255,0.1); border: none; color: var(--white); width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer; transition: background 0.3s; display: flex; align-items: center; justify-content: center; }
+.trainer-modal-close:hover { background: var(--accent); color: var(--bg); }
+.t-modal-role { color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: 3px; font-weight: 700; margin-bottom: 12px; }
+.t-modal-name { font-family: var(--font-display); font-size: 48px; letter-spacing: 1px; margin-bottom: 24px; line-height: 1; }
+.t-modal-desc { color: var(--gray); font-size: 15px; line-height: 1.7; margin-bottom: 32px; }
+.t-modal-social { display: flex; gap: 16px; }
+.t-modal-social a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); color: var(--white); transition: all 0.3s; }
+.t-modal-social a:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); transform: translateY(-3px); }
+
+.pricing-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 60px; }
+.pricing-tab { padding: 10px 28px; border-radius: 8px; background: transparent; border: 1px solid var(--border); color: var(--gray); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.3s; letter-spacing: 1px; text-transform: uppercase; }
+.pricing-tab.active { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 700; }
+.pricing-tab:hover:not(.active) { border-color: var(--gray2); color: var(--white); }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.pricing-card { background: var(--card); border-radius: 20px; border: 1px solid var(--border); padding: 48px 36px; position: relative; transition: all 0.5s cubic-bezier(0.16,1,0.3,1); }
+.pricing-card.featured { border-color: var(--accent); transform: scale(1.05); box-shadow: 0 0 60px rgba(183,255,42,0.15); z-index: 2; position: relative; }
+.pricing-card.featured::before { content:'MOST POPULAR'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--bg); padding: 4px 16px; border-radius: 20px; font-size: 10px; font-weight: 700; letter-spacing: 2px; }
+.pricing-card:hover:not(.featured) { transform: translateY(-8px); border-color: rgba(183,255,42,0.2); }
+.pricing-name { font-family: var(--font-heading); font-size: 24px; margin-bottom: 8px; }
+.pricing-desc { color: var(--gray); font-size: 13px; margin-bottom: 24px; }
+.pricing-price { font-family: var(--font-display); font-size: 56px; line-height: 1; margin-bottom: 8px; }
+.pricing-price span { font-size: 16px; color: var(--gray); font-family: var(--font-body); }
+.pricing-period { color: var(--gray); font-size: 13px; margin-bottom: 32px; }
+.pricing-features { list-style: none; margin-bottom: 32px; }
+.pricing-features li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--gray); }
+.pricing-features li:last-child { border-bottom: none; }
+.pricing-features li svg { color: var(--accent); flex-shrink: 0; }
+.pricing-features li.included { color: var(--white); }
+
+.schedule-filters { display: flex; gap: 8px; justify-content: center; margin-bottom: 40px; flex-wrap: wrap; }
+.schedule-filter { padding: 8px 20px; border-radius: 6px; background: transparent; border: 1px solid var(--border); color: var(--gray); font-size: 12px; cursor: pointer; transition: all 0.3s; letter-spacing: 1px; text-transform: uppercase; }
+.schedule-filter.active { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; }
+.schedule-table { background: var(--card); border-radius: 16px; border: 1px solid var(--border); overflow: hidden; }
+.schedule-row { display: grid; grid-template-columns: 120px 1fr 1fr 1fr 1fr 1fr 1fr 1fr; border-bottom: 1px solid var(--border); transition: background 0.3s; }
+.schedule-row:hover { background: rgba(183,255,42,0.03); }
+.schedule-row.header { background: rgba(255,255,255,0.02); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); font-weight: 600; }
+.schedule-cell { padding: 16px 20px; font-size: 13px; display: flex; align-items: center; }
+.schedule-cell.time { color: var(--accent); font-weight: 600; }
+.schedule-cell.class-name { color: var(--white); font-weight: 500; }
+.schedule-cell.trainer { color: var(--gray); }
+
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.calc-card { background: var(--card); border-radius: 20px; border: 1px solid var(--border); padding: 48px; }
+.calc-card h3 { font-family: var(--font-heading); font-size: 24px; margin-bottom: 8px; }
+.calc-card .calc-sub { color: var(--gray); font-size: 13px; margin-bottom: 32px; }
+.calc-input-group { margin-bottom: 20px; }
+.calc-input-group label { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 8px; }
+.calc-input { width: 100%; padding: 14px 18px; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; color: var(--white); font-size: 15px; font-family: var(--font-body); transition: all 0.3s; }
+.calc-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(183,255,42,0.1); }
+.calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.calc-btn { width: 100%; margin-top: 24px; background: var(--accent); color: var(--bg); padding: 16px; border: none; border-radius: 10px; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+.calc-btn:hover { background: var(--white); transform: translateY(-2px); }
+.calc-result { margin-top: 24px; padding: 24px; background: var(--bg2); border-radius: 12px; text-align: center; display: none; }
+.calc-result.show { display: block; animation: fadeIn 0.5s ease; }
+.calc-result .result-value { font-family: var(--font-display); font-size: 48px; color: var(--accent); }
+.calc-result .result-label { color: var(--gray); font-size: 13px; margin-top: 4px; }
+.calc-result .result-status { display: inline-block; margin-top: 12px; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.result-normal { background: rgba(183,255,42,0.15); color: var(--accent); }
+.result-overweight { background: rgba(255,180,0,0.15); color: #ffb400; }
+.result-obese { background: rgba(255,80,80,0.15); color: #ff5050; }
+
+.workout-section { background: var(--card); border-radius: 20px; border: 1px solid var(--border); padding: 48px; }
+.workout-questions { margin-bottom: 32px; }
+.workout-q { margin-bottom: 24px; }
+.workout-q h4 { font-size: 15px; margin-bottom: 12px; font-weight: 500; }
+.workout-options { display: flex; gap: 10px; flex-wrap: wrap; }
+.workout-opt { padding: 10px 20px; border-radius: 8px; background: var(--bg2); border: 1px solid var(--border); color: var(--gray); font-size: 13px; cursor: pointer; transition: all 0.3s; }
+.workout-opt:hover, .workout-opt.selected { border-color: var(--accent); color: var(--accent); background: rgba(183,255,42,0.08); }
+.workout-result { display: none; margin-top: 32px; padding: 32px; background: var(--bg2); border-radius: 16px; border: 1px solid var(--border); }
+.workout-result.show { display: block; animation: fadeIn 0.5s; }
+.workout-result h4 { font-family: var(--font-heading); font-size: 22px; margin-bottom: 16px; }
+.workout-plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 20px; }
+.workout-day { background: var(--card); border-radius: 12px; padding: 20px; border: 1px solid var(--border); }
+.workout-day h5 { font-size: 13px; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.workout-day p { font-size: 13px; color: var(--gray); }
+
+.gallery-masonry { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 16px; }
+.gallery-item { border-radius: 12px; overflow: hidden; position: relative; cursor: pointer; border: 1px solid transparent; transition: all 0.5s; }
+.gallery-item:hover { transform: scale(1.03); border-color: var(--accent); z-index: 2; box-shadow: 0 20px 40px rgba(183,255,42,0.1); }
+.gallery-item:nth-child(1) { grid-row: span 2; }
+.gallery-item:nth-child(3) { grid-row: span 2; }
+.gallery-item:nth-child(6) { grid-row: span 2; grid-column: span 2; }
+.gallery-item:nth-child(8) { grid-row: span 2; }
+.gallery-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, #181818 0%, #0d0d0d 100%); display: flex; align-items: center; justify-content: center; }
+.gallery-placeholder span { font-family: var(--font-display); font-size: 24px; color: rgba(255,255,255,0.05); letter-spacing: 4px; }
+.gallery-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,5,5,0.8) 0%, transparent 60%); display: flex; align-items: flex-end; padding: 20px; opacity: 0; transition: opacity 0.3s; }
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay span { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
+
+.reviews-slider { position: relative; overflow: hidden; }
+.reviews-track { display: flex; gap: 24px; transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+.review-card { flex: 0 0 calc(33.333% - 16px); background: rgba(255,255,255,0.02); backdrop-filter: blur(10px); border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); padding: 40px; transition: all 0.5s; cursor: pointer; }
+.review-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(183,255,42,0.05); }
+.review-stars { display: flex; gap: 4px; margin-bottom: 20px; }
+.review-stars svg { color: var(--gold); }
+.review-text { color: var(--gray); font-size: 15px; line-height: 1.8; margin-bottom: 24px; font-style: italic; }
+.review-author { display: flex; align-items: center; gap: 16px; }
+.review-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--gold)); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--bg); font-size: 16px; }
+.review-author-info h5 { font-size: 15px; margin-bottom: 2px; }
+.review-author-info p { font-size: 12px; color: var(--gray); }
+.reviews-nav { display: flex; justify-content: center; gap: 12px; margin-top: 40px; }
+.reviews-nav button { width: 48px; height: 48px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); color: var(--white); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+.reviews-nav button:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+.faq-list { max-width: 800px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid var(--border); overflow: hidden; }
+.faq-question { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; cursor: pointer; font-size: 16px; font-weight: 500; transition: color 0.3s; }
+.faq-question:hover { color: var(--accent); }
+.faq-icon { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; transition: transform 0.3s; color: var(--gray); }
+.faq-item.open .faq-icon { transform: rotate(45deg); color: var(--accent); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.16,1,0.3,1), padding 0.5s; color: var(--gray); font-size: 15px; line-height: 1.8; }
+.faq-item.open .faq-answer { max-height: 300px; padding-bottom: 24px; }
+
+.final-cta { position: relative; padding: 160px 40px; text-align: center; overflow: hidden; }
+.final-cta-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(183,255,42,0.05) 0%, transparent 60%), radial-gradient(ellipse at 30% 70%, rgba(212,175,55,0.03) 0%, transparent 50%); }
+.final-cta h2 { font-family: var(--font-display); font-size: clamp(48px, 8vw, 100px); line-height: 0.95; margin-bottom: 24px; position: relative; z-index: 2; }
+.final-cta h2 span { color: var(--accent); }
+.final-cta p { color: var(--gray); font-size: 18px; max-width: 500px; margin: 0 auto 40px; position: relative; z-index: 2; }
+.final-cta .btn-primary { position: relative; z-index: 2; padding: 20px 48px; font-size: 14px; }
+
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.contact-info h3 { font-family: var(--font-heading); font-size: 32px; margin-bottom: 32px; }
+.contact-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
+.contact-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(183,255,42,0.08); display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0; }
+.contact-item h5 { font-size: 14px; margin-bottom: 4px; letter-spacing: 1px; text-transform: uppercase; }
+.contact-item p { color: var(--gray); font-size: 15px; }
+.contact-form { background: var(--card); border-radius: 20px; border: 1px solid var(--border); padding: 48px; }
+.contact-form h3 { font-family: var(--font-heading); font-size: 24px; margin-bottom: 8px; }
+.contact-form p { color: var(--gray); font-size: 13px; margin-bottom: 32px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 8px; }
+.form-input { width: 100%; padding: 14px 18px; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; color: var(--white); font-size: 15px; font-family: var(--font-body); transition: all 0.3s; }
+.form-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(183,255,42,0.1); }
+.form-textarea { min-height: 120px; resize: vertical; }
+
+.footer { border-top: 1px solid var(--border); padding: 80px 40px 40px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; max-width: 1400px; margin: 0 auto; }
+.footer-brand .logo { font-family: var(--font-display); font-size: 28px; letter-spacing: 4px; color: var(--accent); margin-bottom: 16px; }
+.footer-brand .logo span { color: var(--white); }
+.footer-brand p { color: var(--gray); font-size: 14px; line-height: 1.8; max-width: 300px; }
+.footer-col h5 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--white); margin-bottom: 24px; }
+.footer-col a { display: block; color: var(--gray); text-decoration: none; font-size: 14px; margin-bottom: 14px; transition: color 0.3s; }
+.footer-col a:hover { color: var(--accent); }
+.footer-social { display: flex; gap: 12px; margin-top: 24px; }
+.footer-social a { width: 40px; height: 40px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--gray); transition: all 0.3s; }
+.footer-social a:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.footer-bottom { max-width: 1400px; margin: 60px auto 0; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom p { color: var(--gray2); font-size: 13px; }
+
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes fadeInDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slideDownNav { from { opacity:0; filter:blur(10px); transform:translateY(-20px); } to { opacity:1; filter:blur(0); transform:translateY(0); } }
+@keyframes slideUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+@keyframes rotate { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+
+.animate-on-scroll { opacity: 0; }
+
+@media (max-width: 1024px) {
+  .ig-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid, .transform-grid, .contact-grid, .calc-grid { grid-template-columns: 1fr; }
+  .facilities-grid { grid-template-columns: repeat(2, 1fr); }
+  .facilities-grid .facility-card:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+  .gallery-masonry { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .pricing-card.featured { transform: scale(1); }
+  .review-card { flex: 0 0 calc(50% - 12px); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .schedule-row { grid-template-columns: 80px repeat(7, 1fr); }
+  .schedule-cell { padding: 10px 8px; font-size: 11px; }
+}
+@media (max-width: 768px) {
+  body.menu-open { overflow: hidden; touch-action: none; }
+  .btn-primary, .btn-secondary { min-height: 56px; display: flex; justify-content: center; align-items: center; }
+  .wheel-section { height: auto; }
+  .wheel-container { display: none; }
+  .wheel-mobile-wrapper { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; width: 100vw; padding: 0 20px 40px; margin-left: -20px; -webkit-overflow-scrolling: touch; }
+  
+  .coverflow-section { height: auto; perspective: none; }
+  .coverflow-container { display: none; }
+  .facilities-mobile-wrapper { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; width: 100vw; padding: 0 20px 40px; margin-left: -20px; -webkit-overflow-scrolling: touch; }
+  .facilities-mobile-wrapper::-webkit-scrollbar { display: none; }
+  .facilities-mobile-card { flex: 0 0 85vw; scroll-snap-align: center; border-radius: 20px; overflow: hidden; position: relative; aspect-ratio: 3/4; }
+  .facilities-mobile-card img { width: 100%; height: 100%; object-fit: cover; }
+  .facilities-mobile-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.2) 60%, transparent 100%); z-index: 1; pointer-events: none; }
+  .facilities-mobile-card .coverflow-content { opacity: 1; padding: 24px; }
+  .facilities-mobile-card .coverflow-content h3 { font-size: 32px; }
+  
+  .ig-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-bottom: 24px; margin: 0 -20px; padding: 0 20px 24px; -webkit-overflow-scrolling: touch; }
+  .ig-grid::-webkit-scrollbar { display: none; }
+  .ig-card { flex: 0 0 85vw; scroll-snap-align: center; border-radius: 16px; }
+  .ig-card.featured { grid-column: auto; grid-row: auto; }
+  .ig-card-spacer { padding-top: 120%; }
+  .ig-overlay { opacity: 1; background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, transparent 60%); padding: 16px; }
+  .ig-caption, .ig-stats, .ig-play-icon { opacity: 1; transform: none; }
+  
+  .nav-links { display: none; }
+  .nav-mobile-btn { display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; }
+  .nav { padding: 16px 20px; transition: transform 0.4s ease, background 0.4s ease, backdrop-filter 0.4s ease; }
+  .nav.scroll-down { transform: translateY(-100%); }
+  .nav.scroll-up { transform: translateY(0); background: rgba(5,5,5,0.8); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom: 1px solid var(--border); }
+  
+  .section { padding: 60px 20px; }
+  .section-title { font-size: clamp(32px, 8vw, 48px); }
+  .section-desc { font-size: 15px; line-height: 1.6; }
+  
+  /* Hero */
+  .hero-content { margin-top: 15vh; }
+  .hero-overlay { background: radial-gradient(circle at 50% 50%, rgba(5,5,5,0.2) 0%, rgba(5,5,5,0.95) 100%); }
+  .hero-title { font-size: clamp(32px, 8vw, 56px); line-height: 1.1; }
+  .hero-buttons { flex-direction: column; width: 100%; align-items: stretch; }
+  .hero-buttons a { width: 100%; text-align: center; }
+  .hero-stats { display: flex; gap: 16px; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; width: 100vw; margin-left: -20px; padding: 0 20px; scrollbar-width: none; }
+  .hero-stats::-webkit-scrollbar { display: none; }
+  .stat-item { flex: 0 0 140px; scroll-snap-align: center; background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid var(--border); text-align: center; }
+  .stat-num { font-size: 32px; }
+  
+  /* Brands */
+  .brands-track { gap: 32px; padding-right: 32px; }
+  
+  /* About */
+  .about-features { grid-template-columns: 1fr; }
+  .about-desc-container { position: relative; }
+  .about-desc.collapsed { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .read-more-btn { background: none; border: none; color: var(--accent); font-size: 14px; font-weight: 700; cursor: pointer; padding: 12px 0; margin-top: 8px; text-transform: uppercase; letter-spacing: 1px; display: inline-block; }
+  
+  /* Programs */
+  .programs-grid { display: flex; flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin-left: -20px; margin-right: -20px; padding: 0 20px 20px 20px; scrollbar-width: none; height: 450px; }
+  .programs-grid::-webkit-scrollbar { display: none; }
+  .program-card { flex: 0 0 85%; scroll-snap-align: center; height: 100%; border-radius: 16px; }
+  .program-card:hover { flex: 0 0 85%; transform: none; box-shadow: none; }
+  .program-content { transform: translateY(0); padding: 30px; }
+  .program-content p { opacity: 1; display: none; }
+  .program-cta { opacity: 1; transform: translateY(0); }
+  .program-card h4 { white-space: normal; font-size: 32px; }
+  
+  /* Trainers */
+  .trainers-grid { display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin-left: -20px; margin-right: -20px; padding: 0 20px 20px 20px; scrollbar-width: none; justify-content: flex-start; }
+  .trainers-grid::-webkit-scrollbar { display: none; }
+  .trainer-card { flex: 0 0 45%; scroll-snap-align: center; }
+  .trainer-modal-content { flex-direction: column; border-radius: 16px; max-height: 85vh; overflow-y: auto; }
+  .trainer-modal-img { min-height: 250px; }
+  .trainer-modal-info { padding: 30px; }
+  .t-modal-name { font-size: 32px; }
+  .t-modal-desc { font-size: 14px; }
+  
+  /* Facilities */
+  .facilities-grid { grid-template-columns: 1fr; }
+  .facilities-grid .facility-card:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+  
+  /* Gallery */
+  .gallery-masonry { grid-template-columns: 1fr 1fr; grid-auto-rows: 140px; gap: 12px; }
+  .gallery-item:nth-child(1) { grid-row: span 2; grid-column: span 2; }
+  .gallery-item:nth-child(n) { grid-row: span 1; grid-column: span 1; }
+  
+  /* Pricing */
+  .pricing-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin-left: -20px; margin-right: -20px; padding: 20px; scrollbar-width: none; }
+  .pricing-grid::-webkit-scrollbar { display: none; }
+  .pricing-card { flex: 0 0 100%; scroll-snap-align: center; padding: 32px 24px; }
+  .pricing-card.featured { transform: scale(1); }
+  
+  /* Testimonials */
+  .reviews-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; scrollbar-width: none; padding-bottom: 20px; margin-left: -20px; padding-left: 20px; padding-right: 20px; width: 100vw; transform: none !important; }
+  .reviews-track::-webkit-scrollbar { display: none; }
+  .review-card { flex: 0 0 90%; scroll-snap-align: center; padding: 24px; background: rgba(255,255,255,0.03); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--border); }
+  .reviews-nav { display: none; }
+  
+  /* Schedule */
+  .schedule-row { display: none; }
+  .schedule-row.header { display: grid; grid-template-columns: 80px 1fr; }
+  
+  /* Misc */
+  .calc-grid, .contact-grid { grid-template-columns: 1fr; }
+  .workout-options { flex-direction: column; width: 100%; }
+  .workout-opt { width: 100%; text-align: center; min-height: 48px; }
+  .transform-grid { grid-template-columns: 1fr; }
+  .transform-info h3 { font-size: 40px; }
+  .transform-stats { flex-direction: column; gap: 20px; }
+  .t-stat h4 { font-size: 28px; }
+  
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; text-align: center; }
+  .footer-brand p { margin: 0 auto; }
+  .footer-social { justify-content: center; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; padding-bottom: 90px; }
+  
+  .bottom-sticky-bar { display: flex !important; }
+  .mobile-only-flex { display: flex !important; }
+  
+  /* Touch Card Scaling */
+  .program-card, .trainer-card, .ig-card, .facilities-mobile-card, .pricing-card, .review-card { transition: transform 0.4s cubic-bezier(0.16,1,0.3,1) !important; }
+  .program-card:active, .trainer-card:active, .ig-card:active, .facilities-mobile-card:active, .pricing-card:active, .review-card:active { transform: scale(0.96) !important; }
+}
+
+.bottom-sticky-bar { display: none; position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: 400px; background: rgba(15,15,15,0.85); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 12px 24px; z-index: 1000; justify-content: space-between; align-items: center; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+.bottom-nav-item { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--gray); text-decoration: none; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; position: relative; overflow: hidden; padding: 4px; }
+.bottom-nav-item.active { color: var(--accent); font-weight: 700; }
+.bottom-nav-item svg { width: 22px; height: 22px; stroke-width: 1.5; }
+.bottom-nav-item.active::after { content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 24px; height: 3px; background: var(--accent); border-radius: 0 0 4px 4px; }
+
+.ripple { position: absolute; border-radius: 50%; transform: scale(0); animation: ripple 0.6s linear; background-color: rgba(255, 255, 255, 0.2); pointer-events: none; }
+@keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+.mobile-menu { position: fixed; inset: 0; z-index: 9999; background: rgba(5,5,5,0.7); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; opacity: 0; pointer-events: none; transition: opacity 0.5s cubic-bezier(0.16,1,0.3,1); }
+.mobile-menu.open { opacity: 1; pointer-events: all; }
+.mobile-menu a { font-family: var(--font-display); font-size: clamp(32px, 8vw, 48px); color: var(--white); text-decoration: none; letter-spacing: 4px; transition: color 0.3s; transform: translateY(20px); opacity: 0; }
+.mobile-menu.open a { transform: translateY(0); opacity: 1; transition: all 0.5s cubic-bezier(0.16,1,0.3,1); }
+.mobile-menu.open a:nth-child(2) { transition-delay: 0.1s; }
+.mobile-menu.open a:nth-child(3) { transition-delay: 0.15s; }
+.mobile-menu.open a:nth-child(4) { transition-delay: 0.2s; }
+.mobile-menu.open a:nth-child(5) { transition-delay: 0.25s; }
+.mobile-menu.open a:nth-child(6) { transition-delay: 0.3s; }
+.mobile-menu.open a:nth-child(7) { transition-delay: 0.35s; }
+.mobile-menu.open a:nth-child(8) { transition-delay: 0.4s; }
+.mobile-menu a:hover { color: var(--accent); }
+.mobile-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: var(--white); font-size: 32px; cursor: pointer; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gray3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray2); }
+
+.particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.particle { position: absolute; border-radius: 50%; background: var(--accent); opacity: 0.03; animation: float-particle 15s infinite ease-in-out; }
+@keyframes float-particle { 0%,100% { transform: translateY(0) translateX(0); opacity: 0.02; } 25% { transform: translateY(-30px) translateX(20px); opacity: 0.05; } 50% { transform: translateY(-60px) translateX(-10px); opacity: 0.03; } 75% { transform: translateY(-30px) translateX(15px); opacity: 0.04; } }
+
+/* ==========================================
+   MOBILE OVERFLOW FIX
+   Infinity Fitness
+   ========================================== */
+html,
+body{
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
+    position:relative;
+}
+/* Every section should never exceed viewport */
+section,
+header,
+footer,
+main{
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
+    box-sizing:border-box;
+}
+/* Universal sizing */
+*,
+*::before,
+*::after{
+    box-sizing:border-box;
+}
+/* Images & Videos */
+img,
+video,
+iframe{
+    max-width:100%;
+    height:auto;
+    display:block;
+}
+/* ==========================================
+   REMOVE 100vw OVERFLOW
+   ========================================== */
+.hero-stats,
+.story-media,
+.story-video,
+.story-image,
+.wheel-mobile-wrapper,
+.facilities-mobile-wrapper,
+.instagram-wrapper,
+.reviews-track,
+.timeline-wrapper,
+.mobile-slider,
+.slider-wrapper{
+    width:100% !important;
+    max-width:100% !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+    box-sizing:border-box;
+}
+/* ==========================================
+   HORIZONTAL SLIDERS
+   ========================================== */
+.hero-stats,
+.reviews-track,
+.facilities-mobile-wrapper,
+.wheel-mobile-wrapper{
+    overflow-x:auto;
+    overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+}
+.hero-stats::-webkit-scrollbar,
+.reviews-track::-webkit-scrollbar,
+.facilities-mobile-wrapper::-webkit-scrollbar,
+.wheel-mobile-wrapper::-webkit-scrollbar{
+    display:none;
+}
+/* ==========================================
+   FLEX FIX
+   ========================================== */
+.row,
+.flex,
+.container,
+.wrapper{
+    max-width:100%;
+}
+/* ==========================================
+   GRID FIX
+   ========================================== */
+.grid{
+    width:100%;
+}
+/* ==========================================
+   MEDIA FIX
+   ========================================== */
+.hero-video video,
+.story-video video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+/* ==========================================
+   BUTTONS
+   ========================================== */
+button,
+.btn,
+a.btn{
+    max-width:100%;
+}
+/* ==========================================
+   TEXT
+   ========================================== */
+h1,h2,h3,h4,h5,h6,p{
+    word-break:break-word;
+}
+/* ==========================================
+   PREVENT ABSOLUTE ELEMENTS FROM CREATING
+   PAGE OVERFLOW
+   ========================================== */
+[class*="floating"],
+[class*="glow"],
+[class*="particle"]{
+    overflow:hidden;
+}
+</style>
+</head>
+<body>
+
+<div class="splash-screen" id="splashScreen">
+  <div class="splash-logo" id="splashLogo">INFINITY <span>FITNESS</span></div>
+  <div class="splash-progress"><div class="splash-progress-bar" id="splashProgressBar"></div></div>
+</div>
+
+<div class="particles" id="particles"></div>
+
+<header class="nav" id="navbar">
+  <a href="#" class="nav-logo" aria-label="Infinity Fitness Home">INFINITY <span>FITNESS</span></a>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#programs">Programs</a>
+    <a href="#pricing">Membership</a>
+    <a href="#trainers">Trainers</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="nav-cta" aria-label="Join Infinity Fitness">Join Now</a>
+  </div>
+  <button class="nav-mobile-btn" onclick="toggleMobileMenu()" aria-label="Open mobile menu">☰</button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMobileMenu()">×</button>
+  <a href="#home" onclick="toggleMobileMenu()">Home</a>
+  <a href="#about" onclick="toggleMobileMenu()">About</a>
+  <a href="#programs" onclick="toggleMobileMenu()">Programs</a>
+  <a href="#pricing" onclick="toggleMobileMenu()">Membership</a>
+  <a href="#trainers" onclick="toggleMobileMenu()">Trainers</a>
+  <a href="#gallery" onclick="toggleMobileMenu()">Gallery</a>
+  <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+</div>
+
+<main>
+<section class="hero" id="home">
+  <video class="hero-video" id="heroVideo" autoplay loop muted playsinline>
+    <source src="From Klickpin.com- 16 Trending Winter Outfit Ideas for 2026-pin-id-547468898471898680 (online-video-cutter.com).mp4" type="video/mp4">
+  </video>
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Premium Fitness Experience</div>
+    <h1 class="hero-title">
+      <span class="line">UNLEASH</span>
+      <span class="line">YOUR</span>
+      <span class="line">POTENTIAL</span>
+    </h1>
+    <p class="hero-subtitle">Transform your body, elevate your mind. Experience world-class training in an environment designed for champions.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Join Now</a>
+      <a href="#contact" class="btn-secondary">Book Free Trial</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num" data-target="2500" data-suffix="+">0</div><div class="stat-label">Active Members</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="15" data-suffix="+">0</div><div class="stat-label">Expert Trainers</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="8" data-suffix="+">0</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="4.9" data-suffix="★">0</div><div class="stat-label">Google Rating</div></div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span class="scroll-arrow">↓</span>
+    <span class="scroll-text">SCROLL</span>
+  </div>
+</section>
+
+<div class="brands-section">
+  <div class="brands-track">
+    <!-- First set -->
+    <span class="brand-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.9 GOOGLE RATING</span>
+    <span class="brand-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> CERTIFIED BY NASM & ISSA</span>
+    <span class="brand-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> FEATURED &mdash; MEN'S FITNESS</span>
+    <span class="brand-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> CSS DESIGN AWARDS SITE OF THE DAY</span>
+    <span class="brand-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> AWWWARDS</span>
+    <!-- Duplicate for seamless scroll -->
+    <span class="brand-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.9 GOOGLE RATING</span>
+    <span class="brand-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> CERTIFIED BY NASM & ISSA</span>
+    <span class="brand-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> FEATURED &mdash; MEN'S FITNESS</span>
+    <span class="brand-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> CSS DESIGN AWARDS SITE OF THE DAY</span>
+    <span class="brand-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> AWWWARDS</span>
+  </div>
+</div>
+
+<section class="section" id="about">
+  <div class="story-container">
+    <div class="story-media animate-on-scroll">
+      <div class="story-media-inner">
+        <video autoplay muted loop playsinline class="story-video">
+          <source src="https://cdn.coverr.co/videos/coverr-gym-workout-2-5264/1080p.mp4" type="video/mp4">
+        </video>
+        <div class="story-media-overlay"></div>
+      </div>
+    </div>
+    
+    <div class="story-content">
+      <div class="section-label animate-on-scroll">The Infinity Standard</div>
+      <h2 class="section-title animate-on-scroll" style="margin-bottom:24px;font-size:clamp(32px,4vw,56px);letter-spacing:1px;text-shadow:0 10px 20px rgba(0,0,0,0.4);">More Than A Gym.<br><span style="color:var(--accent);">A Lifestyle Built For Champions.</span></h2>
+      <p class="story-desc animate-on-scroll">At Infinity Fitness, we don't just help people build stronger bodies—we help them build discipline, confidence, resilience, and lifelong healthy habits.</p>
+      
+      <div class="story-stats animate-on-scroll">
+        <div class="story-stat">
+          <div class="stat-num" data-target="2016" data-suffix="">0</div>
+          <div class="stat-label">Founded</div>
+        </div>
+        <div class="story-stat">
+          <div class="stat-num" data-target="2500" data-suffix="+">0</div>
+          <div class="stat-label">Members</div>
+        </div>
+        <div class="story-stat">
+          <div class="stat-num" data-target="15" data-suffix="+">0</div>
+          <div class="stat-label">Expert Coaches</div>
+        </div>
+        <div class="story-stat">
+          <div class="stat-num" data-target="8" data-suffix="+">0</div>
+          <div class="stat-label">Years of Excellence</div>
+        </div>
+        <div class="story-stat">
+          <div class="stat-num" data-target="4.9" data-suffix="★">0</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+      </div>
+
+      <div class="story-mission animate-on-scroll">
+        <span class="quote-mark">"</span>
+        <p>Our mission is not simply to transform physiques. We create stronger minds, healthier lifestyles, and confident individuals through consistent training.</p>
+      </div>
+
+      <div class="story-timeline animate-on-scroll">
+        <div class="timeline-item">
+          <div class="timeline-year">2016</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-text">Founded</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2019</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-text">Expansion</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2022</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-text">2500+ Members</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Today</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-text">The Infinity Standard</div>
+        </div>
+      </div>
+
+      <a href="#contact" class="btn-primary story-cta animate-on-scroll">
+        EXPLORE OUR JOURNEY
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+    </div>
+  </div>
+  </div>
+  </div>
+</section>
+
+<section class="section" id="programs">
+  <div class="section-header animate-on-scroll">
+    <div class="section-label">Programs</div>
+    <h2 class="section-title">TRAINING PROGRAMS</h2>
+    <p class="section-desc">Specialized programs designed by experts to deliver maximum results in minimum time.</p>
+  </div>
+  <div class="programs-grid">
+    <div class="program-card animate-on-scroll">
+      <div class="program-bg" style="background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop');"></div>
+      <div class="program-overlay"></div>
+      <div class="program-content">
+        <span class="program-tag">Strength</span>
+        <h4>STRENGTH TRAINING</h4>
+        <p>Build raw power with progressive overload programs designed by certified strength coaches. Transform your physique and elevate your max lifts.</p>
+        <div class="program-cta">Explore Program <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+    <div class="program-card animate-on-scroll">
+      <div class="program-bg" style="background-image: url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=1469&auto=format&fit=crop');"></div>
+      <div class="program-overlay"></div>
+      <div class="program-content">
+        <span class="program-tag">Cardio</span>
+        <h4>FAT LOSS</h4>
+        <p>Science-backed metabolic conditioning to torch calories and reveal your best physique.</p>
+        <div class="program-cta">Explore Program <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+    <div class="program-card animate-on-scroll">
+      <div class="program-bg" style="background-image: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=1470&auto=format&fit=crop');"></div>
+      <div class="program-overlay"></div>
+      <div class="program-content">
+        <span class="program-tag">Build</span>
+        <h4>BODYBUILDING</h4>
+        <p>Hypertrophy-focused training with periodized splits for maximum muscle growth.</p>
+        <div class="program-cta">Explore Program <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+    <div class="program-card animate-on-scroll">
+      <div class="program-bg" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop');"></div>
+      <div class="program-overlay"></div>
+      <div class="program-content">
+        <span class="program-tag">Intensity</span>
+        <h4>CROSSFIT</h4>
+        <p>Functional fitness at its finest. Constantly varied, high-intensity workouts.</p>
+        <div class="program-cta">Explore Program <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+    <div class="program-card animate-on-scroll">
+      <div class="program-bg" style="background-image: url('https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?q=80&w=1470&auto=format&fit=crop');"></div>
+      <div class="program-overlay"></div>
+      <div class="program-content">
+        <span class="program-tag">Zen</span>
+        <h4>YOGA</h4>
+        <p>Find balance, flexibility, and mental clarity with our expert yoga instructors.</p>
+        <div class="program-cta">Explore Program <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="facilities">
+  <div class="section-header animate-on-scroll">
+    <div class="section-label">Facilities</div>
+    <h2 class="section-title">WORLD-CLASS FACILITIES</h2>
+    <p class="section-desc">Every detail designed for performance, recovery, and luxury.</p>
+  </div>
+  <div class="coverflow-section animate-on-scroll">
+    <div class="coverflow-container" id="coverflowContainer">
+      <div class="coverflow-card" data-index="0">
+        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1475&auto=format&fit=crop" alt="Cardio & Strength Zones" loading="lazy">
+        <div class="coverflow-content">
+          <h3>Cardio & Strength Zones</h3>
+          <p>Experience training at its finest with our curated selection of industry-leading equipment designed for optimal biomechanics and results.</p>
+          <div class="coverflow-features">
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg> 30+ Cardio Machines</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Olympic Platforms</span>
+          </div>
+        </div>
+      </div>
+      <div class="coverflow-card" data-index="1">
+        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1520&auto=format&fit=crop" alt="Recovery & Wellness" loading="lazy">
+        <div class="coverflow-content">
+          <h3>Recovery & Wellness</h3>
+          <p>Recovery is where growth happens. Our wellness suite provides everything needed to rejuvenate your body after intense training.</p>
+          <div class="coverflow-features">
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Aromatherapy Steam</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Cold Plunge</span>
+          </div>
+        </div>
+      </div>
+      <div class="coverflow-card" data-index="2">
+        <img src="https://images.unsplash.com/photo-1554284126-aa88f22d8b74?q=80&w=1594&auto=format&fit=crop" alt="Premium Amenities" loading="lazy">
+        <div class="coverflow-content">
+          <h3>Premium Amenities</h3>
+          <p>We've thought of every detail so you can focus entirely on your workout. From secure storage to premium nutrition.</p>
+          <div class="coverflow-features">
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Biometric Lockers</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Towel Service</span>
+          </div>
+        </div>
+      </div>
+      <div class="coverflow-card" data-index="3">
+        <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?q=80&w=1470&auto=format&fit=crop" alt="Yoga & Mobility Studio" loading="lazy">
+        <div class="coverflow-content">
+          <h3>Yoga & Mobility Studio</h3>
+          <p>A dedicated zen space designed for flexibility, meditation, and focused mobility work.</p>
+          <div class="coverflow-features">
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Heated Floors</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Manduka Mats</span>
+          </div>
+        </div>
+      </div>
+      <div class="coverflow-card" data-index="4">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1470&auto=format&fit=crop" alt="Functional Turf Area" loading="lazy">
+        <div class="coverflow-content">
+          <h3>Functional Turf Area</h3>
+          <p>30 meters of premium turf for sled pushes, sprints, and dynamic agility training.</p>
+          <div class="coverflow-features">
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Battle Ropes</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Plyo Boxes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="facilities-mobile-wrapper">
+      <!-- Mobile Carousel Items dynamically generated via JS -->
+    </div>
+  </div>
+</section>
+
+<section class="section" id="social-wall">
+  <div class="social-header-wrapper animate-on-scroll">
+    <a href="https://www.instagram.com/infinity_fitness_22/" target="_blank" class="ig-handle">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+      @infinity_fitness_22
+      <svg class="ig-verified" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1.9 14.7L6 12.6l1.5-1.5 2.6 2.6 6.4-6.4 1.5 1.5-7.9 7.9z"/></svg>
+    </a>
+    <h2 class="section-title">Instagram Fitness Wall</h2>
+    <p class="section-desc" style="margin-bottom: 16px;">Real Workouts. Real Members. Real Results.</p>
+    <a href="https://www.instagram.com/infinity_fitness_22/" target="_blank" class="ig-follow-btn">Follow</a>
+  </div>
+
+  <div class="ig-grid">
+    <div class="ig-card featured animate-on-scroll" onclick="window.open('https://www.instagram.com/infinity_fitness_22/', '_blank')">
+      <video class="ig-card-img ig-video" autoplay muted loop playsinline preload="none" data-src="https://cdn.coverr.co/videos/coverr-people-working-out-at-the-gym-5339/1080p.mp4"></video>
+      <div class="ig-card-spacer"></div>
+      <svg class="ig-reel-badge" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2v20h16V2H4zm14 18H6V4h12v16zM8 6h8v2H8V6zm0 4h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>
+      <div class="ig-overlay">
+        <svg class="ig-play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <div class="ig-overlay-bottom">
+          <div class="ig-stats">
+            <div class="ig-stat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> 12.4k</div>
+            <div class="ig-stat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z"/></svg> 342</div>
+          </div>
+          <p class="ig-caption">When you push past your limits, that's where the growth happens. Another massive session in the books at Infinity Fitness. 🚀🔥 #InfinityFitness #WorkoutMotivation</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ig-card tall animate-on-scroll" onclick="window.open('https://www.instagram.com/infinity_fitness_22/', '_blank')">
+      <video class="ig-card-img ig-video" autoplay muted loop playsinline preload="none" data-src="https://cdn.coverr.co/videos/coverr-man-doing-pushups-in-a-gym-2639/1080p.mp4"></video>
+      <div class="ig-card-spacer"></div>
+      <div class="ig-overlay">
+        <div class="ig-overlay-bottom">
+          <div class="ig-stats">
+            <div class="ig-stat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> 8.2k</div>
+          </div>
+          <p class="ig-caption">Consistency is key! 🔑 Hard work pays off! #TransformationTuesday</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ig-card animate-on-scroll" onclick="window.open('https://www.instagram.com/infinity_fitness_22/', '_blank')">
+      <video class="ig-card-img ig-video" autoplay muted loop playsinline preload="none" data-src="https://cdn.coverr.co/videos/coverr-woman-lifting-weights-2646/1080p.mp4"></video>
+      <div class="ig-card-spacer"></div>
+      <div class="ig-overlay">
+        <div class="ig-overlay-bottom">
+          <div class="ig-stats">
+            <div class="ig-stat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> 5.1k</div>
+          </div>
+          <p class="ig-caption">The energy in the strength zone today is electric! ⚡ #GymVibes</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ig-card tall animate-on-scroll" onclick="window.open('https://www.instagram.com/infinity_fitness_22/', '_blank')">
+      <video class="ig-card-img ig-video" autoplay muted loop playsinline preload="none" data-src="https://cdn.coverr.co/videos/coverr-woman-doing-yoga-5231/1080p.mp4"></video>
+      <div class="ig-card-spacer"></div>
+      <svg class="ig-reel-badge" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2v20h16V2H4zm14 18H6V4h12v16zM8 6h8v2H8V6zm0 4h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>
+      <div class="ig-overlay">
+        <svg class="ig-play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <div class="ig-overlay-bottom">
+          <div class="ig-stats">
+            <div class="ig-stat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> 9.3k</div>
+          </div>
+          <p class="ig-caption">Find your center. Morning flow to start the week right. 🧘‍♀️✨ #Mindfulness</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ig-card animate-on-scroll" onclick="window.open('https://www.instagram.com/infinity_fitness_22/', '_blank')">
+      <video class="ig-card-img ig-video" autoplay muted loop playsinline preload="none" data-src="https://cdn.coverr.co/videos/coverr-man-running-on-treadmill-5343/1080p.mp4"></video>
+      <div class="ig-card-spacer"></div>
+      <div class="ig-overlay">
+        <div class="ig-overlay-bottom">
+          <div class="ig-stats">
+            <div class="ig-stat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> 4.5k</div>
+          </div>
+          <p class="ig-caption">New equipment just dropped! Always upgrading. 💯 #PremiumFitness</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ig-bottom-cta animate-on-scroll">
+    <a href="https://www.instagram.com/infinity_fitness_22/" target="_blank" class="btn-secondary">View More on Instagram</a>
+  </div>
+</section>
+
+<section class="section" id="transform">
+  <div class="section-header animate-on-scroll">
+    <div class="section-label">Transformations</div>
+    <h2 class="section-title">REAL RESULTS</h2>
+    <p class="section-desc">See what our members have achieved with dedication and expert guidance.</p>
+  </div>
+  <div class="transform-grid">
+    <div class="transform-slider" id="transformSlider">
+      <div class="transform-after"><span class="transform-label">AFTER</span></div>
+      <div class="transform-before" id="transformBefore"><span class="transform-label">BEFORE</span></div>
+      <div class="transform-handle" id="transformHandle"></div>
+    </div>
+    <div class="transform-info">
+      <h3>Meet Rahul</h3>
+      <p style="color:var(--gray);line-height:1.8;margin-bottom:24px;">"I joined INFINITY FITNESS 6 months ago with zero gym experience. The trainers did not just give me a workout plan — they gave me a complete lifestyle transformation. I have lost 18kg, gained muscle, and found a community that pushes me every day."</p>
+      <div class="transform-stats">
+        <div class="t-stat"><h4>18 KG</h4><p>Weight Lost</p></div>
+        <div class="t-stat"><h4>6 MO</h4><p>Timeline</p></div>
+        <div class="t-stat"><h4>+12%</h4><p>Muscle Gain</p></div>
+      </div>
+      <a href="#contact" class="btn-primary" style="display:inline-block;margin-top:16px;">Start Your Journey</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="trainers">
+  <div class="section-header animate-on-scroll">
+    <div class="section-label">Team</div>
+    <h2 class="section-title">EXPERT TRAINERS</h2>
+    <p class="section-desc">Learn from the best. Our certified team brings decades of combined experience.</p>
+  </div>
+  <div class="trainers-grid">
+    <div class="trainer-card animate-on-scroll" onclick="openTrainerModal(0)">
+      <div class="trainer-img-wrapper">
+        <div class="trainer-img" style="background-image: url('https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=1500&auto=format&fit=crop');"></div>
+      </div>
+      <div class="trainer-info">
+        <h4>Alex Rodriguez</h4>
+        <div class="role">Head Strength Coach</div>
+      </div>
+      <div class="trainer-data" data-desc="NASM-CPT, 12 years experience. Former competitive powerlifter specializing in strength programming and athletic performance." data-img="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=1500&auto=format&fit=crop"></div>
+    </div>
+    
+    <div class="trainer-card animate-on-scroll" onclick="openTrainerModal(1)">
+      <div class="trainer-img-wrapper">
+        <div class="trainer-img" style="background-image: url('https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1500&auto=format&fit=crop');"></div>
+      </div>
+      <div class="trainer-info">
+        <h4>Sarah Kim</h4>
+        <div class="role">Yoga & Mobility</div>
+      </div>
+      <div class="trainer-data" data-desc="RYT-500 certified, 8 years teaching. Specializes in vinyasa flow, restorative yoga, and mobility for athletes." data-img="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1500&auto=format&fit=crop"></div>
+    </div>
+
+    <div class="trainer-card animate-on-scroll" onclick="openTrainerModal(2)">
+      <div class="trainer-img-wrapper">
+        <div class="trainer-img" style="background-image: url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1500&auto=format&fit=crop');"></div>
+      </div>
+      <div class="trainer-info">
+        <h4>Marcus Peters</h4>
+        <div class="role">CrossFit Coach</div>
+      </div>
+      <div class="trainer-data" data-desc="CrossFit L2, NSCA-CSCS. Former collegiate athlete with expertise in functional fitness and metabolic conditioning." data-img="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1500&auto=format&fit=crop"></div>
+    </div>
+
+    <div class="trainer-card animate-on-scroll" onclick="openTrainerModal(3)">
+      <div class="trainer-img-wrapper">
+        <div class="trainer-img" style="background-image: url('https://images.unsplash.com/photo-1609899517236-77a7c5b62b1a?q=80&w=1500&auto=format&fit=crop');"></div>
+      </div>
+      <div class="trainer-info">
+        <h4>Emily Patel</h4>
+        <div class="role">Nutritionist</div>
+      </div>
+      <div class="trainer-data" data-desc="Registered Dietitian, MS Nutrition. Creates personalized meal plans that fuel performance and support body composition goals." data-img="https://images.unsplash.com/photo-1609899517236-77a7c5b62b1a?q=80&w=1500&auto=format&fit=crop"></div>
+    </div>
+  </div>
+
+  <div class="trainer-modal" id="trainerModal">
+    <div class="trainer-modal-content">
+      <div class="trainer-modal-img" id="tModalImg"></div>
+      <div class="trainer-modal-info">
+        <button class="trainer-modal-close" onclick="closeTrainerModal()" aria-label="Close modal">×</button>
+        <div class="t-modal-role" id="tModalRole"></div>
+        <div class="t-modal-name" id="tModalName"></div>
+        <div class="t-modal-desc" id="tModalDesc"></div>
+        <div class="t-modal-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="LinkedIn">LI</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openTrainerModal(idx) {
+      const cards = document.querySelectorAll('.trainer-card');
+      const card = cards[idx];
+      const data = card.querySelector('.trainer-data');
+      document.getElementById('tModalImg').style.backgroundImage = `url('${data.getAttribute('data-img')}')`;
+      document.getElementById('tModalName').textContent = card.querySelector('h4').textContent;
+      document.getElementById('tModalRole').textContent = card.querySelector('.role').textContent;
+      document.getElementById('tModalDesc').textContent = data.getAttribute('data-desc');
+      document.getElementById('trainerModal').classList.add('active');
+    }
+    function closeTrainerModal() {
+      document.getElementById('trainerModal').classList.remove('active');
+    }
+  </script>
+</section>
+
+<section class="section" id="pricing">
+  <div class="section-header animate-on-scroll">
+    <div class="section-label">Membership</div>
+    <h2 class="section-title">CHOOSE YOUR PLAN</h2>
+    <p class="section-desc">Flexible pricing for every fitness journey. No hidden fees, cancel anytime.</p>
+  </div>
+  <div class="pricing-tabs">
+    <button class="pricing-tab active" data-plan="monthly" onclick="switchPlan('monthly')">Monthly</button>
+    <button class="pricing-tab" data-plan="quarterly" onclick="switchPlan('quarterly')">Quarterly</button>
+    <button class="pricing-tab" data-plan="yearly" onclick="switchPlan('yearly')">Yearly</button>
+  </div>
+  <div class="pricing-grid" id="pricingGrid">
+    <div class="pricing-card animate-on-scroll">
+      <div class="pricing-name">Basic</div>
+      <div class="pricing-desc">Perfect for beginners starting their fitness journey.</div>
+      <div class="pricing-price" data-monthly="29" data-quarterly="79" data-yearly="279">$29<span>/mo</span></div>
+      <div class="pricing-period">Billed monthly</div>
+      <ul class="pricing-features">
+        <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Gym Access (6AM-10PM)</li>
+        <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Basic Equipment</li>
+        <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Locker Room Access</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Personal Training</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Group Classes</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Sauna & Steam</li>
+      </ul>
+      <a href="#contact" class="btn-secondary" style="display:block;text-align:center;">Get Started</a>
+    </div>
+    <div class="pricing-card featured animate-on-scroll">
+      <div class="pricing-name">Pro</div>
+      <div class="pricing-desc">Our most popular plan for serious fitness enthusiasts.</div>
+      <div class="pricing-price" data-monthly="59" data-quarterly="159" data-yearly="549">$59<span>/mo</span></div>
+      <div class="pricing-period">Billed monthly</div>
+      <ul class="pricing-features">
+        <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>24/7 Gym Access</li>
+        <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>All Equipment</li>
+        <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Unlimited Group Classes</li>
+        <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>2 PT Sessions/Month</li>
+        <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Sauna & Steam</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Nutrition Plan</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="display:block;text-align:center;">Get Started</a>
+    </div>
+    <div class="pricing-card animate-on-scroll">
+      <div class="pricing-name">Elite</div>
+      <div class="pricing-desc">The ultimate fitness experience with everything included.</div>
+      <div class="pricing-price" data-monthly="99" data-quarterly="269" data-yearly="949">$99<span>/mo</span></div>
+      <div class="pricing-period">Billed monthly</div>
+      <ul class="pricing-features">
+        <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>24/7 Gym Access</li>
+        <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>All Equipment + Priority</li>
+        <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Unlimited Group Classes</li>
+        <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>8 PT Sessions/Month</li>
+        <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Sauna, Steam & Spa</li>
+        <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Custom Nutrition Plan</li>
+      </ul>
+      <a href="#contact" class="btn-secondary" style="display:block;text-align:center;">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="schedule">
+  <div class="section-header animate-on-scroll">
+    <div class="section-label">Timetable</div>
+    <h2 class="section-title">CLASS SCHEDULE</h2>
+    <p class="section-desc">Find the perfect class for your schedule and goals.</p>
+  </div>
+  <div class="schedule-filters">
+    <button class="schedule-filter active" onclick="filterSchedule('all',this)">All</button>
+    <button class="schedule-filter" onclick="filterSchedule('morning',this)">Morning</button>
+    <button class="schedule-filter" onclick="filterSchedule('evening',this)">Evening</button>
+    <button class="schedule-filter" onclick="filterSchedule('crossfit',this)">CrossFit</button>
+    <button class="schedule-filter" onclick="filterSchedule('yoga',this)">Yoga</button>
+    <button class="schedule-filter" onclick="filterSchedule('strength',this)">Strength</button>
+  </div>
+  <div class="schedule-table" id="scheduleTable">
+    <div class="schedule-row header">
+      <div class="schedule-cell time">Time</div>
+      <div class="schedule-cell">Mon</div>
+      <div class="schedule-cell">Tue</div>
+      <div class="schedule-cell">Wed</div>
+      <div class="schedule-cell">Thu</div>
+      <div class="schedule-cell">Fri</div>
+      <div class="schedule-cell">Sat</div>
+      <div class="schedule-cell">Sun</div>
+    </div>
+    <div class="schedule-row" data-type="morning strength">
+      <div class="schedule-cell time">6:00 AM</div>
+      <div class="schedule-cell class-name">Power Hour<br><span style="font-size:11px;color:var(--gray)">Alex R.</span></div>
+      <div class="schedule-cell">—</div>
+      <div class="schedule-cell class-name">Power Hour<br><span style="font-size:11px;color:var(--gray)">Alex R.</span></div>
+      <div class="schedule-cell">—</div>
+      <div class="schedule-cell class-name">Power Hour<br><span style="font-size:11px;color:var(--gray)">Alex R.</span></div>
+      <div class="schedule-cell class-name">Strength Camp<br><span style="font-size:11px;color:var(--gray)">Alex R.</span></div>
+      <div class="schedule-cell">—</div>
+    </div>
+    <div class="schedule-row" data-type="morning yoga">
+      <div class="schedule-cell time">7:30 AM</div>
+      <div class="schedule-cell">—</div>
+      <div class="schedule-cell class-name">Sunrise Yoga<br><span style="font-size:11px;color:var(--gray)">Sarah K.</span></div>
+      <div class="schedule-cell">—</div>
+      <div class="schedule-cell class-name">Sunrise Yoga<br><span style="font-size:11px;color:var(--gray)">Sarah K.</span></div>
+      <div class="schedule-cell">—</div>
+      <div class="schedule-cell class-name">Flow & Stretch<br><span style="font-size:11px;color:var(--gray)">Sarah K.</span></div>
+      <div class="schedule-cell class-name">Restorative<br><span style="font-size:11px;color:var(--gray)">Sarah K.</span></div>
+    </div>
+    <div class="schedule-row" data-type="morning crossfit">
+      <div class="schedule-cell time">9:00 AM</div>
+      <div class="schedule-cell class-name">WOD<br><span style="font-size:11px;color:var(--gray)">Marcus P.</span></div>
+      <div class="schedule-cell class-name">WOD<br><span style="font-size:11px;color:var(--gray)">Marcus P.</span></div>
+      <div class="schedule-cell class-name">WOD<br><span style="font-size:11px;color:var(--gray)">Marcus P.</span></div>
+      <div class="schedule-cell class-name">WOD<br><span style="font-size:11px;color:var(--gray)">Marcus P.</span></div>
+      <div class="schedule-cell class-name">WOD<br><span style="font-size:11px;color:var(--gray)">Marcus P.</span></div>
+      <div class="schedule-cell class-name">Team WOD<br><span style="font-size:11px;color:var(--gray)">Marcus P.</span></div>
+      <div class="schedule-cell">—</div>
+    </div>
+    <div class="schedule-row" data-type="evening strength">
+      <div class="schedule-cell time">5:30 PM</div>
+      <div class="schedule-cell class-name">Hypertrophy<br><span style="font-size:11px;color:var(--gray)">Alex R.</span></div>
+      <div class="schedule-cell">—</div>
+      <div class="schedule-cell class-name">Hypertrophy<br><span style="font-size:11px;color:var(--gray)">Alex R.</span></div>
+      <div class="schedule-cell">—</div>
+      <div class="schedule-cell class-name">Hypertrophy<br><span style="font-size:11px;color:var(--gray)">Alex R.</span></div>
+      <div class="schedule-cell">—</div>
+      <div class="schedule-cell">—</div>
+    </div>
+    <div class="schedule-row" data-type="evening crossfit">
+      <div class="schedule-cell time">7:00 PM</div>
+      <div class="schedule-cell class-name">Evening WOD<br><span style="font-size:11px;color:var(--gray)">Marcus P.</span></div>
+      <div class="schedule-cell class-name">HIIT Blast<br><span style="font-size:11px;color:var(--gray)">Marcus P.</span></div>
+      <div class="schedule-cell class-name">Evening WOD<br><span style="font-size:11px;color:var(--gray)">Marcus P.</span></div>
+      <div class="schedule-cell class-name">HIIT Blast<br><span style="font-size:11px;color:var(--gray)">Marcus P.</span></div>
+      <div class="schedule-cell class-name">Evening WOD<br><span style="font-size:11px;color:var(--gray)">Marcus P.</span></div>
+      <div class="schedule-cell">—</div>
+      <div class="schedule-cell">—</div>
+    </div>
+    <div class="schedule-row" data-type="evening yoga">
+      <div class="schedule-cell time">8:30 PM</div>
+      <div class="schedule-cell">—</div>
+      <div class="schedule-cell class-name">Power Yoga<br><span style="font-size:11px;color:var(--gray)">Sarah K.</span></div>
+      <div class="schedule-cell">—</div>
+      <div class="schedule-cell class-name">Power Yoga<br><span style="font-size:11px;color:var(--gray)">Sarah K.</span></div>
+      <div class="schedule-cell">—</div>
+      <div class="schedule-cell">—</div>
+      <div class="schedule-cell">—</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="calculators">
+  <div class="section-header animate-on-scroll">
+    <div class="section-label">Tools</div>
+    <h2 class="section-title">FITNESS TOOLS</h2>
+    <p class="section-desc">Track your progress and plan your journey with our interactive calculators.</p>
+  </div>
+  <div class="calc-grid">
+    <div class="calc-card animate-on-scroll">
+      <h3>BMI Calculator</h3>
+      <p class="calc-sub">Calculate your Body Mass Index and get personalized recommendations.</p>
+      <div class="calc-row">
+        <div class="calc-input-group">
+          <label>Height (cm)</label>
+          <input type="number" class="calc-input" id="bmiHeight" placeholder="175">
+        </div>
+        <div class="calc-input-group">
+          <label>Weight (kg)</label>
+          <input type="number" class="calc-input" id="bmiWeight" placeholder="70">
+        </div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-input-group">
+          <label>Age</label>
+          <input type="number" class="calc-input" id="bmiAge" placeholder="28">
+        </div>
+        <div class="calc-input-group">
+          <label>Gender</label>
+          <select class="calc-input" id="bmiGender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+      </div>
+      <button class="calc-btn" onclick="calculateBMI()">Calculate BMI</button>
+      <div class="calc-result" id="bmiResult">
+        <div class="result-value" id="bmiValue">22.5</div>
+        <div class="result-label">Your BMI</div>
+        <div class="result-status result-normal" id="bmiStatus">Normal Weight</div>
+        <p style="color:var(--gray);font-size:13px;margin-top:12px;" id="bmiAdvice">Maintain your current lifestyle with balanced nutrition and regular exercise.</p>
+      </div>
+    </div>
+    <div class="calc-card animate-on-scroll">
+      <h3>Calorie Calculator</h3>
+      <p class="calc-sub">Estimate your daily calorie needs based on your activity level.</p>
+      <div class="calc-row">
+        <div class="calc-input-group">
+          <label>Weight (kg)</label>
+          <input type="number" class="calc-input" id="calWeight" placeholder="70">
+        </div>
+        <div class="calc-input-group">
+          <label>Height (cm)</label>
+          <input type="number" class="calc-input" id="calHeight" placeholder="175">
+        </div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-input-group">
+          <label>Age</label>
+          <input type="number" class="calc-input" id="calAge" placeholder="28">
+        </div>
+        <div class="calc-input-group">
+          <label>Activity</label>
+          <select class="calc-input" id="calActivity">
+            <option value="1.2">Sedentary</option>
+            <option value="1.375">Light Exercise</option>
+            <option value="1.55" selected>Moderate Exercise</option>
+            <option value="1.725">Heavy Exercise</option>
+            <option value="1.9">Athlete</option>
+          </select>
+        </div>
+      </div>
+      <button class="calc-btn" onclick="calculateCalories()">Calculate Calories</button>
+      <div class="calc-result" id="calResult">
+        <div class="result-value" id="calValue">2,450</div>
+        <div class="result-label">Daily Calories</div>
+        <div style="display:flex;gap:16px;justify-content:center;margin-top:16px;">
+          <div><div style="font-family:var(--font-display);font-size:24px;color:var(--accent);" id="calLose">1,950</div><div style="font-size:11px;color:var(--gray);">To Lose</div></div>
+          <div><div style="font-family:var(--font-display);font-size:24px;color:var(--white);" id="calMaintain">2,450</div><div style="font-size:11px;color:var(--gray);">Maintain</div></div>
+          <div><div style="font-family:var(--font-display);font-size:24px;color:var(--gold);" id="calGain">2,950</div><div style="font-size:11px;color:var(--gray);">To Gain</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="workout">
+  <div class="section-header animate-on-scroll">
+    <div class="section-label">AI Planner</div>
+    <h2 class="section-title">WORKOUT RECOMMENDER</h2>
+    <p class="section-desc">Answer a few questions and get a personalized workout plan instantly.</p>
+  </div>
+  <div class="workout-section animate-on-scroll">
+    <div class="workout-questions">
+      <div class="workout-q">
+        <h4>What is your primary fitness goal?</h4>
+        <div class="workout-options" id="goalOptions">
+          <button class="workout-opt" onclick="selectOption(this,'goal')">Lose Weight</button>
+          <button class="workout-opt" onclick="selectOption(this,'goal')">Build Muscle</button>
+          <button class="workout-opt" onclick="selectOption(this,'goal')">Increase Strength</button>
+          <button class="workout-opt" onclick="selectOption(this,'goal')">Improve Endurance</button>
+        </div>
+      </div>
+      <div class="workout-q">
+        <h4>How many days per week can you train?</h4>
+        <div class="workout-options" id="daysOptions">
+          <button class="workout-opt" onclick="selectOption(this,'days')">3 Days</button>
+          <button class="workout-opt" onclick="selectOption(this,'days')">4 Days</button>
+          <button class="workout-opt" onclick="selectOption(this,'days')">5 Days</button>
+          <button class="workout-opt" onclick="selectOption(this,'days')">6 Days</button>
+        </div>
+      </div>
+      <div class="workout-q">
+        <h4>What is your experience level?</h4>
+        <div class="workout-options" id="expOptions">
+          <button class="workout-opt" onclick="selectOption(this,'exp')">Beginner</button>
+          <button class="workout-opt" onclick="selectOption(this,'exp')">Intermediate</button>
+          <button class="workout-opt" onclick="selectOption(this,'exp')">Advanced</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="generateWorkout()" style="width:100%;">Generate My Plan</button>
+    <div class="workout-result" id="workoutResult">
+      <h4>Your Personalized Plan</h4>
+      <p style="color:var(--gray);font-size:14px;">Based on your selections, here is your recommended weekly schedule:</p>
+      <div class="workout-plan" id="workoutPlan"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="section-header animate-on-scroll">
+    <div class="section-label">Gallery</div>
+    <h2 class="section-title">INSIDE INFINITY</h2>
+    <p class="section-desc">A glimpse into the space where transformations happen.</p>
+  </div>
+  <div class="gallery-masonry">
+    <div class="gallery-item animate-on-scroll"><div class="gallery-placeholder"><span>WEIGHTS</span></div><div class="gallery-overlay"><span>Strength Floor</span></div></div>
+    <div class="gallery-item animate-on-scroll"><div class="gallery-placeholder"><span>CARDIO</span></div><div class="gallery-overlay"><span>Cardio Zone</span></div></div>
+    <div class="gallery-item animate-on-scroll"><div class="gallery-placeholder"><span>YOGA</span></div><div class="gallery-overlay"><span>Yoga Studio</span></div></div>
+    <div class="gallery-item animate-on-scroll"><div class="gallery-placeholder"><span>BOXING</span></div><div class="gallery-overlay"><span>Boxing Area</span></div></div>
+    <div class="gallery-item animate-on-scroll"><div class="gallery-placeholder"><span>SAUNA</span></div><div class="gallery-overlay"><span>Recovery Spa</span></div></div>
+    <div class="gallery-item animate-on-scroll"><div class="gallery-placeholder"><span>CROSSFIT</span></div><div class="gallery-overlay"><span>CrossFit Box</span></div></div>
+    <div class="gallery-item animate-on-scroll"><div class="gallery-placeholder"><span>CAFE</span></div><div class="gallery-overlay"><span>Protein Bar</span></div></div>
+    <div class="gallery-item animate-on-scroll"><div class="gallery-placeholder"><span>LOCKERS</span></div><div class="gallery-overlay"><span>Locker Room</span></div></div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="section-header animate-on-scroll">
+    <div class="section-label">Testimonials</div>
+    <h2 class="section-title">MEMBER STORIES</h2>
+    <p class="section-desc">Real people, real results, real transformations.</p>
+  </div>
+  <div class="reviews-slider">
+    <div class="reviews-track" id="reviewsTrack">
+      <div class="review-card animate-on-scroll">
+        <div class="review-stars">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="review-text">"INFINITY FITNESS completely changed my life. The trainers are incredibly knowledgeable, the equipment is top-tier, and the atmosphere pushes you to be your best every single day."</p>
+        <div class="review-author">
+          <div class="review-avatar">JD</div>
+          <div class="review-author-info">
+            <h5>James Davidson</h5>
+            <p>Member since 2022</p>
+          </div>
+        </div>
+      </div>
+      <div class="review-card animate-on-scroll">
+        <div class="review-stars">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="review-text">"As a working mom, I needed a gym that works around my schedule. The 24/7 access, childcare, and amazing group classes make INFINITY the perfect fit for my lifestyle."</p>
+        <div class="review-author">
+          <div class="review-avatar">LM</div>
+          <div class="review-author-info">
+            <h5>Lisa Martinez</h5>
+            <p>Member since 2023</p>
+          </div>
+        </div>
+      </div>
+      <div class="review-card animate-on-scroll">
+        <div class="review-stars">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="review-text">"The personal training here is next level. Alex helped me break through plateaus I had been stuck at for years. I have never felt stronger or more confident."</p>
+        <div class="review-author">
+          <div class="review-avatar">RK</div>
+          <div class="review-author-info">
+            <h5>Raj Kapoor</h5>
+            <p>Member since 2021</p>
+          </div>
+        </div>
+      </div>
+      <div class="review-card animate-on-scroll">
+        <div class="review-stars">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="review-text">"From the moment I walked in, I knew this was different. The attention to detail, the community, the results — INFINITY is not just a gym, it is a lifestyle upgrade."</p>
+        <div class="review-author">
+          <div class="review-avatar">SC</div>
+          <div class="review-author-info">
+            <h5>Sophie Chen</h5>
+            <p>Member since 2023</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-nav">
+      <button onclick="slideReviews(-1)">←</button>
+      <button onclick="slideReviews(1)">→</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="section-header animate-on-scroll">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">COMMON QUESTIONS</h2>
+    <p class="section-desc">Everything you need to know before starting your journey.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item animate-on-scroll">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>What are your operating hours?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        We are open 24/7 for all members. Our staffed hours are 5:00 AM to 11:00 PM on weekdays and 6:00 AM to 10:00 PM on weekends. Personal training sessions can be booked during staffed hours.
+      </div>
+    </div>
+    <div class="faq-item animate-on-scroll">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>Do you offer a free trial?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Absolutely! We offer a complimentary 3-day pass so you can experience everything INFINITY FITNESS has to offer before committing. Just fill out the contact form or visit our front desk.
+      </div>
+    </div>
+    <div class="faq-item animate-on-scroll">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>What should I bring for my first visit?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Just bring a water bottle, comfortable workout clothes, and athletic shoes. We provide towels, lockers, and shower amenities. If you have specific training goals, bring a list to discuss with our trainers.
+      </div>
+    </div>
+    <div class="faq-item animate-on-scroll">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>Can I freeze or cancel my membership?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Yes, we offer flexible membership options. You can freeze your membership for up to 3 months per year for travel or medical reasons. Cancellations require 30 days notice with no hidden fees.
+      </div>
+    </div>
+    <div class="faq-item animate-on-scroll">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>Do you have parking available?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Yes, we have ample free parking with over 200 spaces, including EV charging stations and dedicated spots for carpool members. The lot is well-lit and monitored by security cameras 24/7.
+      </div>
+    </div>
+    <div class="faq-item animate-on-scroll">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>What makes INFINITY different from other gyms?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        INFINITY FITNESS combines premium equipment, certified expert trainers, luxury recovery amenities, and a results-driven community. We are not just a gym — we are a complete fitness ecosystem designed for serious results.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="final-cta">
+  <div class="final-cta-bg"></div>
+  <h2>START YOUR<br><span>TRANSFORMATION</span><br>TODAY</h2>
+  <p>Join 2,500+ members who have already taken the first step. Your best self is waiting.</p>
+  <a href="#contact" class="btn-primary">Book Free Trial</a>
+</section>
+
+<section class="section" id="contact">
+  <div class="section-header animate-on-scroll">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">GET IN TOUCH</h2>
+    <p class="section-desc">Ready to start? Reach out and we will get back to you within 24 hours.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info animate-on-scroll">
+      <h3>Visit Us</h3>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <h5>Address</h5>
+          <p>123 Fitness Boulevard, Suite 100<br>Downtown District, CA 90210</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <h5>Phone</h5>
+          <p>+1 (555) 123-4567</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <h5>Email</h5>
+          <p>hello@infinityfitness.com</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <h5>Hours</h5>
+          <p>24/7 Member Access<br>Staffed: 5AM - 11PM (Mon-Fri)<br>Staffed: 6AM - 10PM (Sat-Sun)</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
+        <div>
+          <h5>WhatsApp</h5>
+          <p>+1 (555) 987-6543</p>
+        </div>
+      </div>
+      <div class="contact-actions mobile-only-flex" style="display:none; flex-direction:column; gap:16px; margin-top:32px;">
+        <a href="tel:+15551234567" class="btn-primary" style="width:100%; text-align:center;">Call Us</a>
+        <a href="https://wa.me/15559876543" class="btn-secondary" style="width:100%; text-align:center;">WhatsApp</a>
+        <a href="#" class="btn-secondary" style="width:100%; text-align:center;">Get Directions</a>
+      </div>
+    </div>
+    <div class="contact-form animate-on-scroll">
+      <h3>Send a Message</h3>
+      <p>Fill out the form below and our team will reach out shortly.</p>
+      <form onsubmit="handleContact(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" class="form-input" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" class="form-input" placeholder="john@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" class="form-input" placeholder="+1 (555) 000-0000">
+        </div>
+        <div class="form-group">
+          <label>I am interested in</label>
+          <select class="form-input">
+            <option>Membership Inquiry</option>
+            <option>Personal Training</option>
+            <option>Free Trial</option>
+            <option>Group Classes</option>
+            <option>Corporate Wellness</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea class="form-input form-textarea" placeholder="Tell us about your fitness goals..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">INFINITY <span>FITNESS</span></div>
+      <p>Premium fitness experience designed for those who refuse to settle. Transform your body, elevate your mind, and join a community of champions.</p>
+      <div class="footer-social">
+        <a href="#">IG</a>
+        <a href="#">FB</a>
+        <a href="#">YT</a>
+        <a href="#">LI</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#programs">Programs</a>
+      <a href="#pricing">Membership</a>
+      <a href="#trainers">Trainers</a>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="#">Personal Training</a>
+      <a href="#">Group Classes</a>
+      <a href="#">Nutrition Plans</a>
+      <a href="#">Recovery Spa</a>
+      <a href="#">Corporate Wellness</a>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Refund Policy</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 INFINITY FITNESS. All rights reserved.</p>
+    <p>Designed with passion for fitness.</p>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll effect
+window.addEventListener('scroll', function() {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+});
+
+// Mobile menu
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('open');
+  document.body.classList.toggle('menu-open', menu.classList.contains('open'));
+}
+
+document.getElementById('mobileMenu').addEventListener('click', function(e) {
+  if (e.target === this) {
+    toggleMobileMenu();
+  }
+});
+
+
+// Scroll animations
+const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+// Floating particles
+const particlesContainer = document.getElementById('particles');
+for (let i = 0; i < 20; i++) {
+  const particle = document.createElement('div');
+  particle.className = 'particle';
+  particle.style.width = Math.random() * 4 + 2 + 'px';
+  particle.style.height = particle.style.width;
+  particle.style.left = Math.random() * 100 + '%';
+  particle.style.top = Math.random() * 100 + '%';
+  particle.style.animationDelay = Math.random() * 15 + 's';
+  particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+  particlesContainer.appendChild(particle);
+}
+
+// Before/After slider
+const slider = document.getElementById('transformSlider');
+const before = document.getElementById('transformBefore');
+const handle = document.getElementById('transformHandle');
+let isDragging = false;
+
+function updateSlider(x) {
+  const rect = slider.getBoundingClientRect();
+  let percent = ((x - rect.left) / rect.width) * 100;
+  percent = Math.max(0, Math.min(100, percent));
+  before.style.clipPath = 'inset(0 ' + (100 - percent) + '% 0 0)';
+  handle.style.left = percent + '%';
+}
+
+slider.addEventListener('mousedown', () => isDragging = true);
+window.addEventListener('mouseup', () => isDragging = false);
+window.addEventListener('mousemove', (e) => { if (isDragging) updateSlider(e.clientX); });
+slider.addEventListener('touchstart', () => isDragging = true);
+window.addEventListener('touchend', () => isDragging = false);
+window.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); });
+
+// Pricing switcher
+function switchPlan(plan) {
+  document.querySelectorAll('.pricing-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('[data-plan="' + plan + '"]').classList.add('active');
+  document.querySelectorAll('.pricing-price').forEach(price => {
+    const val = price.getAttribute('data-' + plan);
+    const period = plan === 'monthly' ? '/mo' : plan === 'quarterly' ? '/quarter' : '/year';
+    price.innerHTML = '$' + val + '<span>' + period + '</span>';
+  });
+  document.querySelectorAll('.pricing-period').forEach(p => {
+    p.textContent = plan === 'monthly' ? 'Billed monthly' : plan === 'quarterly' ? 'Billed every 3 months (Save 10%)' : 'Billed annually (Save 20%)';
+  });
+}
+
+// Schedule filter
+function filterSchedule(type, btn) {
+  document.querySelectorAll('.schedule-filter').forEach(f => f.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.schedule-row:not(.header)').forEach(row => {
+    if (type === 'all' || row.getAttribute('data-type').includes(type)) {
+      row.style.display = 'grid';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+}
+
+// BMI Calculator
+function calculateBMI() {
+  const h = parseFloat(document.getElementById('bmiHeight').value);
+  const w = parseFloat(document.getElementById('bmiWeight').value);
+  if (!h || !w) return;
+  const bmi = (w / ((h / 100) ** 2)).toFixed(1);
+  const result = document.getElementById('bmiResult');
+  const value = document.getElementById('bmiValue');
+  const status = document.getElementById('bmiStatus');
+  const advice = document.getElementById('bmiAdvice');
+  value.textContent = bmi;
+  result.classList.add('show');
+  status.className = 'result-status';
+  if (bmi < 18.5) { status.classList.add('result-overweight'); status.textContent = 'Underweight'; advice.textContent = 'Focus on nutrient-dense foods and strength training to build healthy mass.'; }
+  else if (bmi < 25) { status.classList.add('result-normal'); status.textContent = 'Normal Weight'; advice.textContent = 'Maintain your current lifestyle with balanced nutrition and regular exercise.'; }
+  else if (bmi < 30) { status.classList.add('result-overweight'); status.textContent = 'Overweight'; advice.textContent = 'Combine cardio with strength training and monitor your calorie intake.'; }
+  else { status.classList.add('result-obese'); status.textContent = 'Obese'; advice.textContent = 'Consult with our nutritionist and start with low-impact exercises.'; }
+}
+
+// Calorie Calculator
+function calculateCalories() {
+  const w = parseFloat(document.getElementById('calWeight').value);
+  const h = parseFloat(document.getElementById('calHeight').value);
+  const a = parseFloat(document.getElementById('calAge').value);
+  const act = parseFloat(document.getElementById('calActivity').value);
+  if (!w || !h || !a) return;
+  const bmr = (10 * w) + (6.25 * h) - (5 * a) + 5;
+  const tdee = Math.round(bmr * act);
+  document.getElementById('calValue').textContent = tdee.toLocaleString();
+  document.getElementById('calLose').textContent = (tdee - 500).toLocaleString();
+  document.getElementById('calMaintain').textContent = tdee.toLocaleString();
+  document.getElementById('calGain').textContent = (tdee + 500).toLocaleString();
+  document.getElementById('calResult').classList.add('show');
+}
+
+// Workout Recommender
+let workoutSelections = { goal: '', days: '', exp: '' };
+function selectOption(btn, type) {
+  btn.parentElement.querySelectorAll('.workout-opt').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  workoutSelections[type] = btn.textContent;
+}
+
+function generateWorkout() {
+  if (!workoutSelections.goal || !workoutSelections.days || !workoutSelections.exp) {
+    alert('Please answer all questions first!');
+    return;
+  }
+  const plans = {
+    'Lose Weight': ['HIIT Cardio + Core', 'Full Body Circuit', 'Active Recovery', 'Upper Body Strength', 'Lower Body + Cardio'],
+    'Build Muscle': ['Chest & Triceps', 'Back & Biceps', 'Rest / Light Cardio', 'Legs & Shoulders', 'Arms & Abs'],
+    'Increase Strength': ['Squat Focus', 'Bench & Overhead Press', 'Rest', 'Deadlift & Rows', 'Accessory Work'],
+    'Improve Endurance': ['Long Run / Bike', 'Tempo Training', 'Recovery Yoga', 'Interval Training', 'Steady State Cardio']
+  };
+  const days = parseInt(workoutSelections.days);
+  const plan = plans[workoutSelections.goal] || plans['Build Muscle'];
+  const container = document.getElementById('workoutPlan');
+  container.innerHTML = '';
+  const dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  for (let i = 0; i < days; i++) {
+    container.innerHTML += '<div class="workout-day"><h5>' + dayNames[i] + '</h5><p>' + plan[i % plan.length] + '</p></div>';
+  }
+  document.getElementById('workoutResult').classList.add('show');
+}
+
+// Reviews slider
+let reviewSlide = 0;
+function slideReviews(dir) {
+  const track = document.getElementById('reviewsTrack');
+  const cards = track.querySelectorAll('.review-card');
+  const cardWidth = cards[0].offsetWidth + 24;
+  const maxSlide = cards.length - Math.floor(track.parentElement.offsetWidth / cardWidth);
+  reviewSlide = Math.max(0, Math.min(maxSlide, reviewSlide + dir));
+  track.style.transform = 'translateX(-' + (reviewSlide * cardWidth) + 'px)';
+}
+
+// FAQ Accordion
+function toggleFaq(question) {
+  const item = question.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Contact form
+function handleContact(e) {
+  e.preventDefault();
+  alert('Thank you for your message! Our team will contact you within 24 hours.');
+  e.target.reset();
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+<script>
+  // Initialize Lenis Smooth Scrolling
+  const lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), direction: 'vertical', gestureDirection: 'vertical', smooth: true, mouseMultiplier: 1, smoothTouch: false, touchMultiplier: 2, infinite: false });
+  function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Splash Screen & Hero Timeline
+  const splash = document.getElementById('splashScreen');
+  const splashBar = document.getElementById('splashProgressBar');
+  let progress = 0;
+  const progressInterval = setInterval(() => {
+    progress += Math.random() * 15;
+    if (progress > 100) progress = 100;
+    splashBar.style.width = progress + '%';
+    
+    if (progress === 100) {
+      clearInterval(progressInterval);
+      gsap.to('#splashLogo', { opacity: 0, y: -20, duration: 0.8, ease: 'power3.in' });
+      gsap.to(splash, { opacity: 0, visibility: 'hidden', duration: 1.2, delay: 0.5, ease: 'power3.inOut' });
+      
+      // Trigger Hero Timeline
+      const tl = gsap.timeline({ delay: 0.8 });
+      tl.to('.hero-video', { opacity: 0.9, duration: 1.5, ease: 'power2.inOut' })
+        .fromTo('.hero-badge', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, '-=0.5')
+        .fromTo('.hero-title .line', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, stagger: 0.2, ease: 'power3.out' }, '-=0.5')
+        .fromTo('.hero-subtitle', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, '-=0.5')
+        .fromTo('.hero-buttons', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, '-=0.5')
+        .fromTo('.hero-stats', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, '-=0.5')
+        .fromTo('.nav-logo', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 1, ease: 'power3.out' }, '-=0.8')
+        .fromTo('.nav-links', { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, '-=0.8')
+        .fromTo('.nav-mobile-btn', { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, '-=1')
+        .fromTo('.scroll-indicator', { opacity: 0 }, { opacity: 1, duration: 1 }, '-=0.2');
+        
+      // Trigger Hero Counters
+      setTimeout(() => {
+        document.querySelectorAll('.hero-stats .stat-num').forEach(stat => animateCounter(stat));
+      }, 1000);
+    }
+  }, 100);
+
+  function animateCounter(stat) {
+    if (stat.dataset.animated) return;
+    const target = parseFloat(stat.getAttribute('data-target'));
+    if (isNaN(target)) return;
+    stat.dataset.animated = true;
+    const suffix = stat.getAttribute('data-suffix') || '';
+    let count = 0;
+    const duration = 1500;
+    const stepTime = 30;
+    const steps = duration / stepTime;
+    const increment = target / steps;
+    
+    const timer = setInterval(() => {
+      count += increment;
+      if (count >= target) {
+        stat.innerText = (Number.isInteger(target) ? target : target.toFixed(1)) + suffix;
+        clearInterval(timer);
+      } else {
+        stat.innerText = (Number.isInteger(target) ? Math.floor(count) : count.toFixed(1)) + suffix;
+      }
+    }, stepTime);
+  }
+
+  // ScrollTrigger for other stats
+  setTimeout(() => {
+    document.querySelectorAll('.stat-num:not(.hero-stats .stat-num)').forEach(stat => {
+      ScrollTrigger.create({
+        trigger: stat,
+        start: "top 90%",
+        onEnter: () => animateCounter(stat)
+      });
+    });
+  }, 500);
+  gsap.to('#splashLogo', { opacity: 1, duration: 1, ease: 'power3.out', delay: 0.2 });
+
+  // GSAP Scroll Animations
+  const animatedElements = document.querySelectorAll('.animate-on-scroll, .section-header');
+  animatedElements.forEach(el => {
+    gsap.fromTo(el, 
+      { opacity: 0, y: 60 },
+      { opacity: 1, y: 0, duration: 1.2, ease: "power3.out", scrollTrigger: {
+          trigger: el,
+          start: "top 85%",
+          toggleActions: "play none none reverse"
+      }}
+    );
+  });
+
+  // Parallax
+  const parallaxEls = document.querySelectorAll('[data-speed]');
+  parallaxEls.forEach(el => {
+    const speed = parseFloat(el.getAttribute('data-speed'));
+    gsap.to(el, {
+      y: (i, target) => (target.offsetHeight || 100) * (1 - speed),
+      ease: "none",
+      scrollTrigger: {
+        trigger: el,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true
+      }
+    });
+  });
+
+  // Parallax
+  const magneticLinks = document.querySelectorAll('.nav-links a, .nav-cta');
+  magneticLinks.forEach(link => {
+    link.addEventListener('mousemove', (e) => {
+      const position = link.getBoundingClientRect();
+      const x = e.clientX - position.left - position.width / 2;
+      const y = e.clientY - position.top - position.height / 2;
+      link.style.transform = `translate(${x * 0.3}px, ${y * 0.5}px)`;
+    });
+    link.addEventListener('mouseleave', () => {
+      link.style.transform = 'translate(0px, 0px)';
+    });
+  });
+
+  // Instagram Reels Intersection Observer
+  const igVideos = document.querySelectorAll('.ig-video');
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const video = entry.target;
+      const card = video.closest('.ig-card');
+      if (entry.isIntersecting) {
+        if (!video.src) video.src = video.getAttribute('data-src');
+        video.play().then(() => {
+          if (card) card.classList.add('is-playing');
+        }).catch(e => console.log('Autoplay prevented:', e));
+      } else {
+        video.pause();
+        if (card) card.classList.remove('is-playing');
+      }
+    });
+  }, { threshold: 0.5 });
+  igVideos.forEach(v => videoObserver.observe(v));
+
+  // Fitness Wheel Interaction
+  const wheelContainer = document.getElementById('wheelContainer');
+  if (wheelContainer) {
+    const nodes = document.querySelectorAll('.wheel-node');
+    const centerImg = document.getElementById('wheelImg');
+    const centerTitle = document.getElementById('wheelTitle');
+    const centerDesc = document.getElementById('wheelDesc');
+    const centerStat = document.getElementById('wheelStat');
+    const centerStatLabel = document.getElementById('wheelStatLabel');
+    
+    let currentAngle = 0;
+    let targetAngle = 0;
+    const radius = 260;
+    let isDragging = false;
+    let startAngle = 0;
+    let startMouseAngle = 0;
+    let velocity = 0;
+    let lastAngle = 0;
+    let lastTime = 0;
+
+    function updateNodes() {
+      nodes.forEach((node, i) => {
+        const angle = currentAngle + (i * (360 / nodes.length));
+        const rad = angle * (Math.PI / 180);
+        const x = Math.sin(rad) * radius;
+        const y = -Math.cos(rad) * radius; 
+        node.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    }
+
+    function updateCenterContent(index) {
+      nodes.forEach(n => n.classList.remove('active'));
+      nodes[index].classList.add('active');
+      gsap.to(['#wheelContent', '#wheelImg'], { opacity: 0, duration: 0.2, onComplete: () => {
+        centerImg.src = nodes[index].dataset.img;
+        centerTitle.innerText = nodes[index].dataset.title;
+        centerDesc.innerText = nodes[index].dataset.desc;
+        centerStat.innerText = nodes[index].dataset.stat;
+        centerStatLabel.innerText = nodes[index].dataset.statLabel;
+        gsap.to(['#wheelContent', '#wheelImg'], { opacity: 1, duration: 0.3 });
+      }});
+    }
+
+    function determineActiveNode() {
+      let closestDist = 999;
+      let closestIndex = 0;
+      nodes.forEach((node, i) => {
+        let angle = (currentAngle + (i * (360 / nodes.length))) % 360;
+        if (angle < -180) angle += 360;
+        if (angle > 180) angle -= 360;
+        let dist = Math.abs(angle);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIndex = i;
+        }
+      });
+      return closestIndex;
+    }
+
+    function snapToActive() {
+      const closestIndex = determineActiveNode();
+      updateCenterContent(closestIndex);
+      const anglePerNode = 360 / nodes.length;
+      targetAngle = Math.round(targetAngle / anglePerNode) * anglePerNode;
+    }
+
+    function getMouseAngle(e) {
+      const rect = wheelContainer.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+      const clientY = e.type.includes('mouse') ? e.clientY : e.touches[0].clientY;
+      return Math.atan2(clientX - centerX, centerY - clientY) * (180 / Math.PI);
+    }
+
+    function onDragStart(e) {
+      if (e.target.closest('.wheel-node')) return; // let node clicks pass
+      isDragging = true;
+      startMouseAngle = getMouseAngle(e);
+      startAngle = targetAngle;
+      lastAngle = startAngle;
+      lastTime = Date.now();
+      velocity = 0;
+      wheelContainer.style.cursor = 'grabbing';
+    }
+
+    function onDragMove(e) {
+      if (!isDragging) return;
+      e.preventDefault();
+      const currentMouseAngle = getMouseAngle(e);
+      let diff = currentMouseAngle - startMouseAngle;
+      // Handle wrap around
+      if (diff > 180) diff -= 360;
+      if (diff < -180) diff += 360;
+      
+      targetAngle = startAngle + diff;
+      
+      const now = Date.now();
+      const dt = now - lastTime;
+      if (dt > 0) {
+        velocity = (targetAngle - lastAngle) / dt;
+        lastAngle = targetAngle;
+        lastTime = now;
+      }
+    }
+
+    function onDragEnd() {
+      if (!isDragging) return;
+      isDragging = false;
+      wheelContainer.style.cursor = 'grab';
+      targetAngle += velocity * 150; 
+      snapToActive();
+    }
+
+    wheelContainer.addEventListener('mousedown', onDragStart);
+    window.addEventListener('mousemove', onDragMove);
+    window.addEventListener('mouseup', onDragEnd);
+    wheelContainer.addEventListener('touchstart', onDragStart, {passive: false});
+    window.addEventListener('touchmove', onDragMove, {passive: false});
+    window.addEventListener('touchend', onDragEnd);
+
+    nodes.forEach((node, i) => {
+      node.addEventListener('click', () => {
+        const anglePerNode = 360 / nodes.length;
+        targetAngle = -i * anglePerNode;
+        snapToActive();
+      });
+    });
+
+    function render() {
+      currentAngle += (targetAngle - currentAngle) * 0.1;
+      updateNodes();
+      requestAnimationFrame(render);
+    }
+    
+    const mobileWrapper = document.querySelector('.wheel-mobile-wrapper');
+    if (mobileWrapper) {
+      nodes.forEach(node => {
+        const card = document.createElement('div');
+        card.className = 'wheel-mobile-card';
+        card.innerHTML = `
+          <img src="${node.dataset.img}" loading="lazy">
+          <div class="wheel-mobile-content">
+            ${node.querySelector('svg').outerHTML}
+            <h3>${node.dataset.title}</h3>
+            <p>${node.dataset.desc}</p>
+          </div>
+        `;
+        mobileWrapper.appendChild(card);
+      });
+    }
+
+    updateNodes();
+    render();
+  }
+
+  // Facilities Coverflow Interaction
+  const coverflowContainer = document.getElementById('coverflowContainer');
+  if (coverflowContainer) {
+    const cards = coverflowContainer.querySelectorAll('.coverflow-card');
+    let activeIndex = 2;
+
+    function updateCoverflow() {
+      cards.forEach((card, i) => {
+        const offset = i - activeIndex;
+        const absOffset = Math.abs(offset);
+        
+        let translateX = offset * 220; 
+        let translateZ = -absOffset * 200; 
+        let rotateY = offset === 0 ? 0 : (offset > 0 ? -45 : 45); 
+        let scale = offset === 0 ? 1 : 1 - (absOffset * 0.1);
+        let zIndex = 10 - absOffset;
+        let opacity = absOffset > 2 ? 0 : (offset === 0 ? 1 : 0.6);
+
+        card.style.transform = `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+        card.style.zIndex = zIndex;
+        card.style.opacity = opacity;
+        card.style.filter = offset === 0 ? 'none' : `blur(${absOffset * 2}px)`;
+        
+        if (offset === 0) {
+          card.classList.add('active');
+        } else {
+          card.classList.remove('active');
+        }
+      });
+    }
+
+    cards.forEach((card, i) => {
+      card.addEventListener('click', () => {
+        activeIndex = i;
+        updateCoverflow();
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const rect = coverflowContainer.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight && rect.bottom >= 0;
+      if (inView) {
+        if (e.key === 'ArrowLeft' && activeIndex > 0) {
+          activeIndex--;
+          updateCoverflow();
+        } else if (e.key === 'ArrowRight' && activeIndex < cards.length - 1) {
+          activeIndex++;
+          updateCoverflow();
+        }
+      }
+    });
+
+    updateCoverflow();
+
+    const mobileWrapper = document.querySelector('.facilities-mobile-wrapper');
+    if (mobileWrapper) {
+      cards.forEach((card) => {
+        const mobileCard = document.createElement('div');
+        mobileCard.className = 'facilities-mobile-card';
+        mobileCard.innerHTML = card.innerHTML;
+        mobileWrapper.appendChild(mobileCard);
+      });
+    }
+  }
+
+  // Transform Slider JS
+  const transformSlider = document.getElementById('transformSlider');
+  if (transformSlider) {
+    const transformBefore = document.getElementById('transformBefore');
+    const transformHandle = document.getElementById('transformHandle');
+    let isTransformDragging = false;
+
+    function updateTransform(e) {
+      if (!isTransformDragging) return;
+      const rect = transformSlider.getBoundingClientRect();
+      let x = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+      let pos = ((x - rect.left) / rect.width) * 100;
+      pos = Math.max(0, Math.min(pos, 100));
+      transformHandle.style.left = `${pos}%`;
+      transformBefore.style.clipPath = `inset(0 ${100 - pos}% 0 0)`;
+    }
+
+    transformSlider.addEventListener('mousedown', (e) => {
+      isTransformDragging = true;
+      updateTransform(e);
+    });
+    window.addEventListener('mousemove', updateTransform);
+    window.addEventListener('mouseup', () => { isTransformDragging = false; });
+    
+    transformSlider.addEventListener('touchstart', (e) => {
+      isTransformDragging = true;
+      updateTransform(e);
+    }, {passive: false});
+    window.addEventListener('touchmove', updateTransform, {passive: false});
+    window.addEventListener('touchend', () => { isTransformDragging = false; });
+  }
+
+</script>
+
+<div class="bottom-sticky-bar">
+  <a href="#home" class="bottom-nav-item active" onclick="document.querySelectorAll('.bottom-nav-item').forEach(i=>i.classList.remove('active')); this.classList.add('active');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
+  <a href="#programs" class="bottom-nav-item" onclick="document.querySelectorAll('.bottom-nav-item').forEach(i=>i.classList.remove('active')); this.classList.add('active');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>Programs</a>
+  <a href="#pricing" class="bottom-nav-item" onclick="document.querySelectorAll('.bottom-nav-item').forEach(i=>i.classList.remove('active')); this.classList.add('active');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Trial</a>
+  <a href="https://wa.me/15559876543" class="bottom-nav-item" target="_blank" onclick="document.querySelectorAll('.bottom-nav-item').forEach(i=>i.classList.remove('active')); this.classList.add('active');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>WhatsApp</a>
+  <a href="#contact" class="bottom-nav-item" onclick="document.querySelectorAll('.bottom-nav-item').forEach(i=>i.classList.remove('active')); this.classList.add('active');"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Contact</a>
+</div>
+<script>
+  let lastScroll = 0;
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    if (currentScroll <= 50) {
+      navbar.classList.remove('scroll-up', 'scroll-down', 'scrolled');
+      return;
+    }
+    
+    // Add scrolled class for glassmorphism
+    if (currentScroll > 50) {
+      navbar.classList.add('scrolled');
+    }
+    
+    // Hide/Show logic (works on both mobile and desktop)
+    if (currentScroll > lastScroll && !navbar.classList.contains('scroll-down')) {
+      navbar.classList.remove('scroll-up');
+      navbar.classList.add('scroll-down');
+    } else if (currentScroll < lastScroll && navbar.classList.contains('scroll-down')) {
+      navbar.classList.remove('scroll-down');
+      navbar.classList.add('scroll-up');
+    }
+    lastScroll = currentScroll;
+  });
+
+  const allButtons = document.querySelectorAll('button, .btn-primary, .btn-secondary, .bottom-nav-item');
+  allButtons.forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      if (window.innerWidth > 768) return;
+      const rect = this.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const ripple = document.createElement('span');
+      ripple.classList.add('ripple');
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      this.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+  });
+</script>
+</main>
+</body>
+</html>
